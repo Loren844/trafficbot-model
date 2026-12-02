@@ -22,16 +22,16 @@ Détection de panneaux et de feux tricolores sur le nœud caméra du TurtleBot3.
 | Grandeur | Valeur | Source |
 | --- | --- | --- |
 | Batterie du TurtleBot3 Burger | LiPo 11,1 V, 1800 mAh, 19,98 Wh | [fiche ROBOTIS](https://emanual.robotis.com/docs/en/platform/turtlebot3/features/) |
-| Autonomie annoncée par ROBOTIS | 2 h 30, soit ≈ 8 W en moyenne pour tout le robot (conditions d'usage non précisées) | [fiche ROBOTIS](https://emanual.robotis.com/docs/en/platform/turtlebot3/features/), calcul |
-| Énergie utilisable | ≈ 16 Wh (80 % de la capacité) | hypothèse sans source, à remplacer par une décharge mesurée |
-| Autonomie visée | 1 h sur le circuit (séances de test et démo) | choix de l'équipe, à valider (voir ci-dessous) |
-| Puissance moyenne maximale du robot | P_max = 16 Wh / 1 h ≈ 16 W | calcul |
-| Puissance hors détection (moteurs, OpenCR, LiDAR, Pi au repos avec ROS2, suivi de ligne et FSM) | P_reste, à mesurer robot en marche, détection coupée | mesure |
-| Sous-budget de la détection | P_det_max = P_max − P_reste | calcul |
+| Autonomie de base retenue | 2 h 30 sans détection, valeur annoncée par ROBOTIS (conditions d'usage non précisées), soit P_base = 19,98 Wh / 2,5 h ≈ 8 W pour tout le robot | [fiche ROBOTIS](https://emanual.robotis.com/docs/en/platform/turtlebot3/features/), à recaler sur une mesure robot en marche |
+| Autonomie visée avec détection | 1 h 45 | choix de l'équipe |
+| Puissance moyenne maximale du robot | P_max = 19,98 Wh / 1,75 h ≈ 11,4 W | calcul |
+| Sous-budget de la détection | P_det_max = P_max − P_base ≈ 3,4 W côté batterie | calcul |
 
-L'exigence énergie porte sur le surcroît de puissance dû à la détection (puissance en charge − puissance idle du calculateur, mesurées au TC66C). Pour chaque configuration, on en déduit l'autonomie du robot : T = 16 Wh / (P_reste + P_det). Une configuration qui remplace le Pi 4 (Pi 5 + Hailo) compte la puissance totale de la nouvelle carte, idle compris.
+Le sous-budget ne dépend que du rapport des autonomies : P_det_max = P_base × (2,5 / 1,75 − 1) ≈ 0,43 × P_base. Si une mesure du robot en marche sans détection donne une autre P_base, on garde le même rapport. Les 3,4 W sont comptés côté batterie ; côté Pi, en 5 V, il en reste un peu moins à cause du rendement du régulateur de l'OpenCR (non publié, ≈ 90 % supposé, soit ≈ 3 W).
 
-Deux points à trancher : l'autonomie visée de 1 h est bien en dessous des 2 h 30 annoncées par ROBOTIS, donc le budget de la détection est large ; viser 2 h le ramène à ≈ 8 W pour tout le robot. Par ailleurs, la sortie 5 V de l'OpenCR est limitée à 4 A, alors que le Pi 5 demande une alimentation 5 V / 5 A : un Pi 5 + Hailo embarqué devrait se contenter de 4 A ou avoir sa propre alimentation.
+L'exigence énergie porte sur le surcroît de puissance dû à la détection : puissance du Pi 4 en charge moins sa puissance au repos, mesurées au TC66C. Pour chaque configuration, on en déduit l'autonomie du robot : T = 19,98 Wh / (P_base + P_det). À titre de repère, un Pi 4 dont les 4 cœurs tournent à fond consomme environ 3,5 W de plus qu'au repos (ordre de grandeur courant, à mesurer), ce qui dépasserait le budget : il faudra limiter la cadence ou alléger le modèle. Une configuration qui remplace le Pi 4 (Pi 5 + Hailo) compte la différence de puissance totale entre les deux cartes, idle compris.
+
+La sortie 5 V de l'OpenCR est limitée à 4 A, alors que le Pi 5 demande une alimentation 5 V / 5 A : un Pi 5 + Hailo embarqué devrait se contenter de 4 A ou avoir sa propre alimentation.
 
 ### Budget de temps : réagir à un stop
 
@@ -64,7 +64,7 @@ Sources : [fiche technique du TurtleBot3, ROBOTIS](https://emanual.robotis.com/d
 | Optimisation | perte INT8 vs FP32 ≤ 1 point de mAP | exemple du cours ; la quantification ne doit pas faire passer sous 85 % | précision, mAP sur la cible |
 | Temps réel | capture → détection p95 ≤ 250 ms, p99 ≤ 400 ms | budget de temps ci-dessus | latence pipeline (p50/p95/p99) |
 | Temps réel | ≥ 5 FPS tenus 10 min, < 5 % d'images perdues | 3 images pour le vote en 0,4 s, ≈ 8 images dans la fenêtre de 1,65 s | FPS soutenus, images perdues |
-| Énergie | surcroît de puissance de la détection ≤ P_det_max, autonomie du robot ≥ 1 h | budget global ci-dessus | puissance idle et en charge, énergie par inférence, autonomie déduite |
+| Énergie | surcroît de puissance de la détection ≤ 3,4 W côté batterie, autonomie du robot ≥ 1 h 45 (2 h 30 sans détection) | budget global ci-dessus | puissance idle et en charge, énergie par inférence, autonomie déduite |
 | Thermique | pas de throttling après 10 min de charge | une baisse de fréquence en cours de démo ferait sortir du budget de temps | température, fréquence CPU, drapeaux de throttling |
 | Mémoire | RSS ≤ 500 Mo | le Pi 4 de 4 Go fait aussi tourner ROS2, le suivi de ligne et la FSM | mémoire max |
 | Coût | coût par configuration (carte + accélérateur + caméra) | critère de choix demandé par le cours | coût unitaire |
@@ -72,7 +72,7 @@ Sources : [fiche technique du TurtleBot3, ROBOTIS](https://emanual.robotis.com/d
 
 **Abaques visés** : latence p95 vs résolution par machine ; latence p95 x86 vs ARM à précision égale (FP32 / INT8) ; énergie par inférence vs mAP (front de Pareto) ; autonomie du robot vs rappel des classes critiques, un point par configuration ; FPS soutenus vs puissance ; tableau exigences × configurations.
 
-**Question type à laquelle le benchmark répond** : « pour passer de 1 h à 1 h 30 d'autonomie avec la même batterie, que faut-il changer dans la détection (modèle, précision, résolution, carte), et que perd-on en rappel ? »
+**Question type à laquelle le benchmark répond** : « pour passer de 1 h 45 à 2 h d'autonomie avec la même batterie, que faut-il changer dans la détection (modèle, précision, résolution, carte), et que perd-on en rappel ? »
 
 ---
 
@@ -189,7 +189,7 @@ Le Dell XPS et le MacBook M5 ne sont pas mesurables avec le TC66C : on y compare
 
 | Étape | Choix pour « détection de panneaux et de feux sur le TurtleBot3 » |
 | --- | --- |
-| 1 Goal | Budgets déduits du robot : autonomie ≥ 1 h (sous-budget de puissance pour la détection), p95 ≤ 250 ms capture → détection (distance d'arrêt à 0,2 m/s), ≥ 5 FPS soutenus, mAP@0.5 ≥ 85 %, rappel ≥ 95 % sur les classes critiques, perte INT8 ≤ 1 point, RSS ≤ 500 Mo, sans throttling. Abaques de latence, puissance, autonomie et mAP par machine |
+| 1 Goal | Budgets déduits du robot : autonomie ≥ 1 h 45 au lieu de 2 h 30 sans détection (sous-budget ≈ 3,4 W pour la détection), p95 ≤ 250 ms capture → détection (distance d'arrêt à 0,2 m/s), ≥ 5 FPS soutenus, mAP@0.5 ≥ 85 %, rappel ≥ 95 % sur les classes critiques, perte INT8 ≤ 1 point, RSS ≤ 500 Mo, sans throttling. Abaques de latence, puissance, autonomie et mAP par machine |
 | 2 Workload | YOLO nano INT8/FP32 en 320 (variante 640), jeu de test figé de panneaux imprimés réels + Gazebo ; séquence enregistrée rejouée pour les comparaisons, caméra live sur les Pi pour valider capture → détection |
 | 3 Variables | Fixées : modèle, jeu de test, batch 1. Variées : machine (Dell XPS x86, MacBook M5 ARM, Pi 4, Pi 5, Pi 5 + Hailo), architecture x86 / ARM, précision, runtime, résolution 320 ou 640 |
 | 4 Metrics | Latence pipeline p50/p95/p99, temps par étage, FPS soutenus, images perdues, puissance, mJ par inférence, mAP sur cible, RSS, température |

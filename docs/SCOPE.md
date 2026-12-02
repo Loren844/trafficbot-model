@@ -19,7 +19,7 @@ Le modèle est utilisé par le repo jumeau [`trafficBot`](https://github.com/Mat
    - 6 classes : `stop`, `sens_interdit`, `interdit_gauche`, `interdit_droite`, `feu_rouge` (rouge ou orange), `feu_vert` ;
    - mAP@0.5 ≥ 85 %, rappel ≥ 95 % sur les classes critiques, confusion gauche / droite < 5 %, confusion rouge / vert < 1 % ;
    - objets dès 32 × 32 px à l'entrée du modèle ;
-   - budgets déduits du robot : autonomie ≥ 1 h avec la batterie du TurtleBot3, dont un sous-budget de puissance pour la détection ;
+   - budgets déduits du robot : autonomie ≥ 1 h 45 avec détection, contre 2 h 30 sans (batterie du TurtleBot3), soit un sous-budget de ≈ 3,4 W pour la détection ;
    - latence capture → détection p95 ≤ 250 ms et p99 ≤ 400 ms (distance d'arrêt devant un stop à 0,2 m/s), au moins 5 FPS soutenus pendant 10 min ;
    - perte de précision INT8 vs FP32 ≤ 1 point ;
    - RSS ≤ 500 Mo, pas de throttling après 10 min de charge.
