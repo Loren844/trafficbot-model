@@ -1,3 +1,4 @@
+
 # Datasets are large and licensed (MTSD: academic research, BSTLD: non-commercial): never commit them.
 # A manifest.json can still be added on purpose with `git add -f`.
 data/*
@@ -12,3 +13,8 @@ runs/
 weights/
 
 HANDOVER.md
+.venv/
+__pycache__/
+*.pt
+*.onnx
+.DS_Store
