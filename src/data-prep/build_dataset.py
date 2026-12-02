@@ -2,7 +2,9 @@
 """Merge the interim sources into one frozen, versioned YOLO dataset.
 
 - Splits train/val/test with a fixed seed, per source, by GROUP (a whole sequence or image id goes to one
-  split), so near-duplicate frames never end up on both sides of the train/test line.
+  split), so near-duplicate frames never end up on both sides of the train/test line. A group shared by
+  several sources (e.g. an MTSD photo in `mtsd` and its crops in `mtsd_crops`) keeps the split it got from
+  the first source, so a photo and its crops are never split apart.
 - Writes data/processed/<name>/{images,labels}/{train,val,test}, data.yaml, labels.txt,
   calibration.txt (a subset of train, disjoint from test, for INT8 calibration) and manifest.json
   (seed, class counts per split, sha256 of every file).
@@ -29,20 +31,27 @@ from classes import CLASSES
 SPLITS = ["train", "val", "test"]
 
 
-def assign_splits(records: list[dict], ratios: list[float], rng: random.Random) -> None:
+def assign_splits(records: list[dict], ratios: list[float], rng: random.Random, fixed: dict[str, str]) -> None:
+    """Split one source by group. `fixed` maps groups already placed by an earlier source to their split:
+    those keep it (and count towards the targets), the new groups are placed and added to `fixed`."""
     groups: dict[str, list[dict]] = {}
     for r in records:
         groups.setdefault(r["group"], []).append(r)
     n = len(records)
     target = {s: ratio * n for s, ratio in zip(SPLITS, ratios)}
     cur = dict.fromkeys(SPLITS, 0)
-    keys = sorted(groups)
+    for g in sorted(groups.keys() & fixed.keys()):
+        for r in groups[g]:
+            r["split"] = fixed[g]
+        cur[fixed[g]] += len(groups[g])
+    keys = sorted(groups.keys() - fixed.keys())
     rng.shuffle(keys)
     for g in keys:
         s = max(SPLITS, key=lambda s: target[s] - cur[s])
         for r in groups[g]:
             r["split"] = s
         cur[s] += len(groups[g])
+        fixed[g] = s
 
 
 def place(src: Path, dst: Path, link: bool) -> None:
@@ -76,6 +85,7 @@ def main() -> None:
 
     rng = random.Random(args.seed)
     records = []
+    group_split: dict[str, str] = {}  # shared across sources: one group, one split
     for sdir in args.sources:
         if not sdir.is_dir():
             sys.exit(f"source not found: {sdir} (run its converter first)")
@@ -85,7 +95,7 @@ def main() -> None:
         for r in recs:
             r["_dir"] = sdir
             r["source"] = r.get("source") or sdir.name
-        assign_splits(recs, args.ratios, rng)
+        assign_splits(recs, args.ratios, rng, group_split)
         records += recs
 
     stems = [r["stem"] for r in records]
