@@ -1,0 +1,32 @@
+# Stage 1: COCO weights -> MTSD sign crops (4 sign classes present, 6-class head).
+# The head already has the 2 light classes (no instances here) so that stage 2 keeps every layer.
+stage: pretrain_mtsd
+data: datasets/mtsd_crops_v3.yaml   # relative to src/train/
+init: coco                          # <arch>.pt from Ultralytics, downloaded into weights/
+arch: yolo11n                       # --arch yolov8n for the other main candidate
+imgsz: 320                          # --imgsz 640 for the comparison variant
+epochs: 100
+batch:                              # per input size; sized for a 4 GB GPU (GTX 1650 Ti, AMP off -> FP32)
+  320: 32
+  640: 8
+train_args:                         # passed as is to ultralytics model.train()
+  patience: 20
+  optimizer: SGD                    # explicit: 'auto' ignores lr0 and depends on the dataset size
+  lr0: 0.01
+  cos_lr: false
+  seed: 0
+  deterministic: true
+  workers: 4
+  cache: false                      # 'ram' speeds up small datasets if memory allows
+  # Augmentation. No horizontal flip: it turns no_turn_left into no_turn_right.
+  fliplr: 0.0
+  flipud: 0.0
+  hsv_h: 0.015                      # keep hue shifts small: red vs green is a class
+  hsv_s: 0.6
+  hsv_v: 0.5                        # strong brightness changes: the room lighting varies
+  degrees: 5.0
+  translate: 0.1
+  scale: 0.5
+  mosaic: 1.0
+  close_mosaic: 10
+  plots: true

@@ -1,0 +1,33 @@
+# Stage 2: stage-1 best.pt -> Gazebo auto-labelled frames (all 6 classes).
+# Placeholder until data/processed/gazebo_v1 exists (see datasets/gazebo_v1.yaml).
+stage: finetune_gazebo
+data: datasets/gazebo_v1.yaml       # relative to src/train/
+init:
+  from_stage: pretrain_mtsd         # runs/train/pretrain_mtsd/<arch>_<imgsz>/weights/best.pt
+arch: yolo11n
+imgsz: 320
+epochs: 80
+batch:
+  320: 32
+  640: 8
+train_args:
+  patience: 20
+  optimizer: SGD
+  lr0: 0.002                        # lower than stage 1: start from already adapted weights
+  warmup_epochs: 1.0
+  cos_lr: false
+  seed: 0
+  deterministic: true
+  workers: 4
+  cache: false
+  fliplr: 0.0                       # no_turn_left <-> no_turn_right
+  flipud: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.6
+  hsv_v: 0.5
+  degrees: 5.0
+  translate: 0.1
+  scale: 0.5
+  mosaic: 1.0
+  close_mosaic: 10
+  plots: true
