@@ -90,11 +90,11 @@ On prend un facteur de sécurité d'environ 4 (panneau détecté plus tard que p
 | --- | --- | --- | --- | --- |
 | Dell XPS (Intel) | x86-64 | ONNX Runtime (CPU) | FP32, INT8 | 320, 640 |
 | MacBook M5 | ARM64 (Apple Silicon) | ONNX Runtime (CPU) | FP32, INT8 | 320, 640 |
-| Pi 4 (4 Go) | ARM64 (Cortex-A72) | TFLite (XNNPACK) | FP32, INT8 | 320, 640 |
-| Pi 5 | ARM64 (Cortex-A76) | TFLite (XNNPACK) | FP32, INT8 | 320, 640 |
-| Pi 5 + Hailo | ARM64 + NPU Hailo | HailoRT | INT8 | 320, 640 |
+| Pi 4 (4 Go) | ARM64 (Cortex-A72) | ONNX Runtime (CPU), puis TFLite (XNNPACK) | FP32, INT8 | 320, 640 |
+| Pi 5 | ARM64 (Cortex-A76) | ONNX Runtime (CPU), puis TFLite (XNNPACK) | FP32, INT8 | 320, 640 |
+| Pi 5 + Hailo | ARM64 + NPU Hailo | HailoRT (pas d'alternative ONNX) | INT8 | 320, 640 |
 
-- **Comparaison x86 / ARM** : le Dell XPS et le MacBook M5 tournent avec le même runtime (ONNX Runtime CPU), les mêmes fichiers `.onnx`, la même précision et la même résolution. Seule l'architecture change. On compare la latence, et le gain INT8 vs FP32 sur chaque architecture (les instructions INT8 diffèrent : VNNI côté Intel, dotprod / i8mm côté ARM).
+- **Comparaison entre machines** : les quatre CPU (Dell XPS, MacBook M5, Pi 4, Pi 5) tournent avec le même runtime (ONNX Runtime CPU), les mêmes fichiers `.onnx`, la même précision et la même résolution. Seule la machine change. TFLite n'est mesuré que sur les Pi, à machine fixée, comme variable « runtime ». Le Hailo n'a que HailoRT : l'écart avec le Pi 5 CPU mêle accélérateur et runtime, et le rapport le dit. On compare la latence, et le gain INT8 vs FP32 sur chaque architecture (les instructions INT8 diffèrent : VNNI côté Intel, dotprod / i8mm côté ARM).
 - Pour que la comparaison soit honnête, on fixe le nombre de threads, on note le modèle exact de CPU et on branche les deux portables sur secteur.
 
 ---
