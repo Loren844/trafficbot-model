@@ -1,0 +1,15 @@
+# PLACEHOLDER: Gazebo auto-labelled frames, not recorded yet.
+# Expected build (see src/train/README.md):
+#   python src/data-prep/build_dataset.py --sources data/interim/gazebo --name gazebo_v1
+# Same layout and class ids as every other processed version. Change only `path` if another name is used.
+path: data/processed/gazebo_v1
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: stop
+  1: no_entry
+  2: no_turn_right
+  3: no_turn_left
+  4: red_light
+  5: green_light

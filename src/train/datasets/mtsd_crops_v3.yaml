@@ -1,0 +1,13 @@
+# MTSD zoomed sign crops, built by the data-prep pipeline (frozen version v3).
+# path is relative to the repo root; train.py resolves it and checks names against <path>/labels.txt.
+path: data/processed/v3
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: stop
+  1: no_entry
+  2: no_turn_right
+  3: no_turn_left
+  4: red_light
+  5: green_light
