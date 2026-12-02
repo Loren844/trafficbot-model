@@ -25,9 +25,15 @@ train_args:
   hsv_h: 0.015
   hsv_s: 0.6
   hsv_v: 0.5
-  degrees: 5.0
+  degrees: 45.0                     # random rotation up to +-45 deg (tilted signs, robot camera roll)
+  shear: 2.0                        # +-2 deg shear: sign seen slightly from the side
+  perspective: 0.0005               # mild perspective warp (Ultralytics range 0-0.001)
   translate: 0.1
   scale: 0.5
   mosaic: 1.0
   close_mosaic: 10
   plots: true
+blur:                               # needs albumentations; built in train.py (motion or gaussian blur)
+  p: 0.15                           # share of training images blurred
+  motion_limit: [3, 9]              # kernel px: robot moving / camera shake
+  gaussian_limit: [3, 7]            # kernel px: out of focus

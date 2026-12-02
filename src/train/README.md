@@ -88,6 +88,11 @@ Les poids COCO sont téléchargés une fois dans `weights/` (ignoré par git).
 - **Pas de retournement horizontal** (`fliplr: 0`) : il transformerait `no_turn_left` en `no_turn_right`.
 - Teinte peu perturbée (`hsv_h: 0.015`) car rouge / vert est une classe ; luminosité fortement perturbée
   (`hsv_v: 0.5`) pour l'éclairage variable de la salle.
+- Rotation aléatoire jusqu'à ±45° (`degrees: 45`) : panneaux inclinés, roulis de la caméra. Ultralytics
+  recalcule la boîte englobante des coins tournés, donc les boîtes s'agrandissent un peu sur les fortes rotations.
+- Cisaillement ±2° (`shear`) et légère perspective (`perspective: 0.0005`) : panneau vu un peu de côté.
+- Flou sur 15 % des images (section `blur:` de la config, flou de mouvement 3-9 px ou flou gaussien 3-7 px),
+  via `albumentations` : robot en mouvement, mise au point. Remplace les effets à 1 % par défaut d'Ultralytics.
 - Optimiseur fixé (SGD, `lr0` 0.01 puis 0.002) : `optimizer: auto` d'Ultralytics ignore `lr0` et change
   selon la taille du dataset, ce qui rend les runs moins comparables.
 - `batch` 32 à 320 et 8 à 640, prévu pour un GPU de 4 Go (GTX 1650 Ti). Ultralytics désactive l'AMP

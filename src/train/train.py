@@ -183,6 +183,19 @@ def resolve_init_weights(cfg: dict, arch: str, imgsz: int, override: str | None)
     sys.exit(f"unknown init {init!r} in config (expected 'coco' or {{from_stage: <stage>}})")
 
 
+def build_blur(spec: dict | None) -> list:
+    """Albumentations blur from the config's `blur:` section (replaces Ultralytics' default 1 % blur/gray/CLAHE)."""
+    if not spec or not spec.get("p"):
+        return []
+    try:
+        import albumentations as A
+    except ImportError:
+        sys.exit("the config asks for blur but albumentations is not installed: pip install albumentations")
+    return [A.OneOf([A.MotionBlur(blur_limit=tuple(spec.get("motion_limit", (3, 9))), p=1.0),
+                     A.GaussianBlur(blur_limit=tuple(spec.get("gaussian_limit", (3, 7))), p=1.0)],
+                    p=float(spec["p"]))]
+
+
 def thermal(model, args) -> None:
     if args.gpu_load is not None and not 0 < args.gpu_load <= 1:
         sys.exit("--gpu-load must be in (0, 1]")
@@ -264,6 +277,8 @@ def main() -> None:
 
     print(f"stage   {stage}\nconfig  {cfg_file}\ndataset {ds_root}\ninit    {init}\nrun     {run_dir}")
     print("args    " + json.dumps(train_args, default=str))
+    if cfg.get("blur"):
+        print("blur    " + json.dumps(cfg["blur"]))
     if args.dry_run:
         return
 
@@ -306,7 +321,8 @@ def main() -> None:
     os.chdir(WEIGHTS_DIR if WEIGHTS_DIR.exists() else REPO_ROOT)
     model = YOLO(str(init))
     thermal(model, args)
-    model.train(data=str(data_file), **train_args)
+    blur = build_blur(cfg.get("blur"))
+    model.train(data=str(data_file), **train_args, **({"augmentations": blur} if blur else {}))
 
     best = run_dir / "weights" / "best.pt"
     if best.exists() and "test" in data and not args.smoke:

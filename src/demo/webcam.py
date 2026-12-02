@@ -9,7 +9,11 @@ Run from the repo root:
     python src/demo/webcam.py                          # 320 weights, camera 0
     python src/demo/webcam.py --imgsz 640              # 640 variant
     python src/demo/webcam.py --weights path/to/best.pt --conf 0.4 --device 0
-Keys: q / Esc quit, s save a screenshot, + / - change the confidence threshold.
+Camera effects (shake, brightness, contrast, saturation, blur, noise...) are set with the sliders of the
+"Camera effects" window, or from the command line: --fx "shake=8,brightness=-40" (see camera_fx.py).
+They are applied to the frame before preprocessing, so the model sees the degraded image.
+Keys: q / Esc quit, s save a screenshot, + / - change the confidence threshold,
+r reset the effects, p print the current effects as an --fx string.
 """
 
 from __future__ import annotations
@@ -24,6 +28,8 @@ import cv2
 import numpy as np
 import torch
 from ultralytics import YOLO
+
+import camera_fx
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_RUN = REPO / "runs" / "train" / "pretrain_mtsd"
@@ -50,7 +56,10 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--source", default="0", help="camera index or a video/image file (default 0)")
     p.add_argument("--width", type=int, default=640, help="requested camera width (default 640)")
     p.add_argument("--height", type=int, default=480, help="requested camera height (default 480)")
-    p.add_argument("--no-show", action="store_true", help="no window (headless check); prints stats instead")
+    p.add_argument("--fx", default="", help="initial camera effects, e.g. 'shake=8,brightness=-40,noise=10'. "
+                   "Names: " + ", ".join(f"{s.name} [{s.lo}..{s.hi}]" for s in camera_fx.SETTINGS))
+    p.add_argument("--no-fx-panel", action="store_true", help="do not open the effects sliders window")
+    p.add_argument("--no-show",action="store_true", help="no window (headless check); prints stats instead")
     p.add_argument("--max-frames", type=int, default=0, help="stop after N frames (0 = run until quit)")
     return p.parse_args()
 
@@ -132,8 +141,18 @@ def main() -> int:
         model.predict(dummy, **predict_kw)
     names = model.names
 
+    try:
+        fx_values = camera_fx.parse(args.fx)
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 1
+    fx = camera_fx.CameraFX()
+    panel = None
+    if not args.no_show and not args.no_fx_panel:
+        panel = camera_fx.FXPanel("Camera effects", fx_values)
+
     conf_thr = args.conf
-    lat_pre, lat_inf = deque(maxlen=100), deque(maxlen=100)
+    lat_fx, lat_pre, lat_inf = deque(maxlen=100), deque(maxlen=100), deque(maxlen=100)
     frame_times = deque(maxlen=30)
     n = 0
     win = "TrafficBot detector"
@@ -144,7 +163,12 @@ def main() -> int:
         ok, frame = cap.read()
         if not ok:
             break
+        if panel:
+            fx_values = panel.read()
+        tf = time.perf_counter()
+        frame = fx(frame, fx_values)
         t0 = time.perf_counter()
+        lat_fx.append((t0 - tf) * 1000)
         img, r, px, py = letterbox(frame, args.imgsz)
         x = to_tensor(img)
         t1 = time.perf_counter()
@@ -165,6 +189,9 @@ def main() -> int:
             f"FPS {fps:5.1f}   input {args.imgsz}x{args.imgsz}   {args.device}   conf {conf_thr:.2f}",
             f"pre {np.mean(lat_pre):4.1f} ms   infer+nms {inf.mean():5.1f} ms (p50 {np.percentile(inf, 50):.1f}, p95 {np.percentile(inf, 95):.1f})",
         ]
+        active = camera_fx.describe(fx_values)
+        if active:
+            stats.append(f"fx ({np.mean(lat_fx):.1f} ms, not in latency): {active.replace(',', ', ')}")
         n += 1
 
         if args.no_show:
@@ -186,6 +213,12 @@ def main() -> int:
                 conf_thr = min(conf_thr + 0.05, 0.95)
             elif key == ord("-"):
                 conf_thr = max(conf_thr - 0.05, 0.05)
+            elif key == ord("r"):
+                fx_values = camera_fx.neutral()
+                if panel:
+                    panel.set(fx_values)
+            elif key == ord("p"):
+                print(f'--fx "{camera_fx.describe(fx_values)}"')
         if args.max_frames and n >= args.max_frames:
             break
 
