@@ -21,14 +21,17 @@ Détection de panneaux et de feux tricolores sur le nœud caméra du TurtleBot3.
 
 | Grandeur | Valeur | Source |
 | --- | --- | --- |
-| Batterie du TurtleBot3 Burger | LiPo 11,1 V, 1800 mAh, soit ≈ 20 Wh | fiche technique ROBOTIS |
-| Énergie utilisable | ≈ 16 Wh (80 %, on ne vide pas une LiPo sous 20 %) | hypothèse |
-| Autonomie visée | 1 h sur le circuit (séances de test et démo) | choix de l'équipe |
+| Batterie du TurtleBot3 Burger | LiPo 11,1 V, 1800 mAh, 19,98 Wh | [fiche ROBOTIS](https://emanual.robotis.com/docs/en/platform/turtlebot3/features/) |
+| Autonomie annoncée par ROBOTIS | 2 h 30, soit ≈ 8 W en moyenne pour tout le robot (conditions d'usage non précisées) | [fiche ROBOTIS](https://emanual.robotis.com/docs/en/platform/turtlebot3/features/), calcul |
+| Énergie utilisable | ≈ 16 Wh (80 % de la capacité) | hypothèse sans source, à remplacer par une décharge mesurée |
+| Autonomie visée | 1 h sur le circuit (séances de test et démo) | choix de l'équipe, à valider (voir ci-dessous) |
 | Puissance moyenne maximale du robot | P_max = 16 Wh / 1 h ≈ 16 W | calcul |
 | Puissance hors détection (moteurs, OpenCR, LiDAR, Pi au repos avec ROS2, suivi de ligne et FSM) | P_reste, à mesurer robot en marche, détection coupée | mesure |
 | Sous-budget de la détection | P_det_max = P_max − P_reste | calcul |
 
 L'exigence énergie porte sur le surcroît de puissance dû à la détection (puissance en charge − puissance idle du calculateur, mesurées au TC66C). Pour chaque configuration, on en déduit l'autonomie du robot : T = 16 Wh / (P_reste + P_det). Une configuration qui remplace le Pi 4 (Pi 5 + Hailo) compte la puissance totale de la nouvelle carte, idle compris.
+
+Deux points à trancher : l'autonomie visée de 1 h est bien en dessous des 2 h 30 annoncées par ROBOTIS, donc le budget de la détection est large ; viser 2 h le ramène à ≈ 8 W pour tout le robot. Par ailleurs, la sortie 5 V de l'OpenCR est limitée à 4 A, alors que le Pi 5 demande une alimentation 5 V / 5 A : un Pi 5 + Hailo embarqué devrait se contenter de 4 A ou avoir sa propre alimentation.
 
 ### Budget de temps : réagir à un stop
 
@@ -36,9 +39,9 @@ Le robot doit être arrêté avant la ligne d'arrêt. La distance dont il dispos
 
 | Grandeur | Valeur | Source |
 | --- | --- | --- |
-| Vitesse de croisière v | 0,2 m/s (maximum du Burger : 0,22 m/s) | trafficBot, fiche ROBOTIS |
-| Distance de détection fiable d_det | 0,5 m (panneau de 10 cm ≈ 63 px à l'entrée 320 avec la caméra OV5647, champ ≈ 54°) | calcul, à mesurer sur le circuit |
-| Distance d'arrêt voulue d_arrêt | 0,15 m avant le panneau | règle du circuit, à confirmer avec trafficBot |
+| Vitesse de croisière v | 0,2 m/s (maximum du Burger : 0,22 m/s) | à confirmer avec trafficBot ; maximum : [fiche ROBOTIS](https://emanual.robotis.com/docs/en/platform/turtlebot3/features/) |
+| Distance de détection fiable d_det | 0,5 m : un panneau de 10 cm y fait entre ≈ 53 px (champ de 62°) et ≈ 63 px (champ de 54°) à l'entrée 320 | calcul ; le champ de nos modules OV5647 n'est pas publié et dépend de l'objectif, à mesurer |
+| Distance d'arrêt voulue d_arrêt | 0,15 m avant le panneau | hypothèse, à fixer avec trafficBot (règle du circuit) |
 | Distance de freinage d_frein | ≈ 0,02 m | hypothèse, à mesurer |
 | Distance disponible | d_det − d_arrêt − d_frein ≈ 0,33 m, soit ≈ 1,65 s à 0,2 m/s | calcul |
 | Vote sur 3 images avant de décider | 2 périodes d'image, soit 0,4 s à 5 FPS | choix (filtre les faux positifs) |
@@ -46,6 +49,8 @@ Le robot doit être arrêté avant la ligne d'arrêt. La distance dont il dispos
 | Reste pour la latence capture → détection | ≈ 1,15 s | calcul |
 
 On prend un facteur de sécurité d'environ 4 (panneau détecté plus tard que prévu, image ratée, sortie du champ de la caméra en approche), d'où p95 ≤ 250 ms et p99 ≤ 400 ms. L'ancien seuil de 100 ms n'était pas justifié : le resserrer sans raison écarterait des configurations plus lentes mais plus sobres, qui tiennent l'exigence. À titre de repère, 500 ms à 0,2 m/s font déjà 10 cm parcourus sans réaction, près d'un tiers de la distance disponible.
+
+Sources : [fiche technique du TurtleBot3, ROBOTIS](https://emanual.robotis.com/docs/en/platform/turtlebot3/features/) (batterie, autonomie annoncée, vitesse maximale, sorties de l'OpenCR) ; [documentation des caméras Raspberry Pi](https://www.raspberrypi.com/documentation/accessories/camera.html) (champ horizontal de 62,2° de la Camera Module 2 ; la Camera Module 1 à capteur OV5647 n'y figure plus). Les autres valeurs sont des hypothèses, à remplacer par des mesures.
 
 ### Exigences
 
@@ -55,7 +60,7 @@ On prend un facteur de sécurité d'environ 4 (panneau détecté plus tard que p
 | Fonctionnelle | rappel ≥ 95 % par image sur les classes critiques (`stop`, `sens_interdit`, `interdit_gauche`, `interdit_droite`, `feu_rouge`) | un panneau manqué = une infraction ; le panneau est vu sur plusieurs images, donc 5 % d'erreur par image est rattrapé par le vote | rappel par classe |
 | Fonctionnelle | mAP@0.5 ≥ 85 % | qualité globale (exemple du cours) ; les classes critiques sont tenues par le rappel | mAP |
 | Fonctionnelle | confusion gauche / droite < 5 % ; rouge / vert < 1 % | tourner du mauvais côté est rattrapable par le vote ; passer au rouge est la faute la plus grave | matrice de confusion |
-| Fonctionnelle | objets dès 32 × 32 px à l'entrée du modèle | marge sous les ≈ 63 px du panneau à d_det = 0,5 m | résolution |
+| Fonctionnelle | objets dès 32 × 32 px à l'entrée du modèle | marge sous les 53 à 63 px du panneau à d_det = 0,5 m | résolution |
 | Optimisation | perte INT8 vs FP32 ≤ 1 point de mAP | exemple du cours ; la quantification ne doit pas faire passer sous 85 % | précision, mAP sur la cible |
 | Temps réel | capture → détection p95 ≤ 250 ms, p99 ≤ 400 ms | budget de temps ci-dessus | latence pipeline (p50/p95/p99) |
 | Temps réel | ≥ 5 FPS tenus 10 min, < 5 % d'images perdues | 3 images pour le vote en 0,4 s, ≈ 8 images dans la fenêtre de 1,65 s | FPS soutenus, images perdues |
