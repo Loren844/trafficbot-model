@@ -19,7 +19,8 @@ Le modèle est utilisé par le repo jumeau [`trafficBot`](https://github.com/Mat
    - 6 classes : `stop`, `sens_interdit`, `interdit_gauche`, `interdit_droite`, `feu_rouge` (rouge ou orange), `feu_vert` ;
    - mAP@0.5 ≥ 85 %, rappel ≥ 95 % sur les classes critiques, confusion gauche / droite < 5 %, confusion rouge / vert < 1 % ;
    - objets dès 32 × 32 px à l'entrée du modèle ;
-   - latence capture → détection p95 ≤ 100 ms et p99 ≤ 150 ms, au moins 10 FPS soutenus pendant 10 min ;
+   - budgets déduits du robot : autonomie ≥ 1 h 45 avec détection, contre 2 h 30 sans (batterie du TurtleBot3), soit un sous-budget de ≈ 3,4 W pour la détection ;
+   - latence capture → détection p95 ≤ 250 ms et p99 ≤ 400 ms (distance d'arrêt devant un stop à 0,2 m/s), au moins 5 FPS soutenus pendant 10 min ;
    - perte de précision INT8 vs FP32 ≤ 1 point ;
    - RSS ≤ 500 Mo, pas de throttling après 10 min de charge.
 2. **Dataset** : images réelles des panneaux imprimés prises avec la caméra du robot, plus des captures Gazebo, annotées en boîtes (format YOLO). Version figée, split train/val/test avec graine, checksums, jeu de calibration distinct du jeu de test.
@@ -62,7 +63,7 @@ Sur le Dell XPS et le MacBook M5, la puissance n'est pas mesurable avec le TC66C
 | Livraison | `model.onnx` + `model_int8.tflite` + `labels.txt` en release GitHub versionnée |
 | Entrée | image RGB 320×320, prétraitement dans un `preprocess.py` partagé |
 | Sortie attendue côté ROS2 | `/traffic/detections` (`vision_msgs/Detection2DArray` : classe, score, boîte) |
-| Budget de latence | p95 < 100 ms capture → détection sur le Pi 4 du robot |
+| Budget de latence | p95 ≤ 250 ms capture → détection sur le Pi 4 du robot (calcul à l'étape 1 de BENCHMARK.md) |
 | Données | rosbags fournis par `trafficBot` (simulation et circuit réel) |
 
 Le benchmark doit répondre à la question de `trafficBot` : détection sur le Pi 4 du robot, ou image déportée vers un PC par DDS. Il dit aussi ce que gagnerait un robot équipé d'un Pi 5 + Hailo.
