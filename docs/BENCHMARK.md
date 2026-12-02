@@ -15,19 +15,59 @@ Détection de panneaux et de feux tricolores sur le nœud caméra du TurtleBot3.
 - Produire des abaques qui relient les choix de conception (machine, accélérateur, précision, résolution) aux résultats mesurés (latence, FPS, puissance, énergie, mAP, coût).
 - Lecture à l'envers : partir de la spec ci-dessous et lister les configurations qui la respectent.
 - Périmètre : toujours le pipeline complet, de la capture à la détection. Les temps par étage servent à expliquer les résultats et trouver le goulot, pas à remplacer la mesure de bout en bout.
+- Les exigences viennent du robot, pas du modèle : la batterie fixe un budget global d'autonomie, dont la détection n'est qu'un sous-budget, et la vitesse du robot fixe le temps disponible pour réagir à un panneau. Les valeurs ci-dessous sont des ordres de grandeur ; ce qui compte est la démarche, et chaque hypothèse sera remplacée par une mesure dès qu'elle est disponible.
 
-| Exigence | Valeur | Dimension du benchmark |
+### Budget global : autonomie du robot
+
+| Grandeur | Valeur | Source |
 | --- | --- | --- |
-| Fonctionnelle | 5 panneaux, 6 classes : `stop`, `sens_interdit`, `interdit_gauche`, `interdit_droite`, `feu_rouge` (rouge ou orange), `feu_vert` ; mAP@0.5 ≥ 85 % ; rappel ≥ 95 % sur les classes critiques (`stop`, `sens_interdit`, `interdit_gauche`, `interdit_droite`, `feu_rouge`) ; confusion gauche/droite < 5 % ; confusion rouge/vert < 1 % ; objets dès 32 × 32 px à l'entrée du modèle (panneaux de 10 cm : ≈ 53 px à 0,5 m en 320) | modèle, résolution, dataset, qualité (mAP, rappel, matrice de confusion) |
-| Optimisation | perte INT8 vs FP32 ≤ 1 point de mAP | précision, mAP mesurée sur la cible |
-| Temps réel | capture → détection p95 ≤ 100 ms, p99 ≤ 150 ms ; ≥ 10 FPS soutenus 10 min ; < 5 % d'images perdues | latence pipeline (p50/p95/p99), FPS soutenus, images perdues |
-| Énergie | dans le budget de l'alimentation USB-C de la carte (Pi 4 : 5 V / 3 A ; Pi 5 + Hailo : 5 V / 5 A) | puissance moyenne et pic, puissance idle, énergie par inférence |
-| Thermique | pas de throttling après 10 min de charge | température, fréquence CPU, drapeaux de throttling |
-| Mémoire | RSS ≤ 500 Mo | mémoire max |
-| Coût | coût par configuration (carte + accélérateur + caméra) | coût unitaire |
-| Intégration, robustesse | intégration dans trafficBot sans retouche ; 0 crash sur 10 min | couverture d'opérateurs, temps de chargement, stabilité sur un run long |
+| Batterie du TurtleBot3 Burger | LiPo 11,1 V, 1800 mAh, soit ≈ 20 Wh | fiche technique ROBOTIS |
+| Énergie utilisable | ≈ 16 Wh (80 %, on ne vide pas une LiPo sous 20 %) | hypothèse |
+| Autonomie visée | 1 h sur le circuit (séances de test et démo) | choix de l'équipe |
+| Puissance moyenne maximale du robot | P_max = 16 Wh / 1 h ≈ 16 W | calcul |
+| Puissance hors détection (moteurs, OpenCR, LiDAR, Pi au repos avec ROS2, suivi de ligne et FSM) | P_reste, à mesurer robot en marche, détection coupée | mesure |
+| Sous-budget de la détection | P_det_max = P_max − P_reste | calcul |
 
-**Abaques visés** : latence p95 vs résolution par machine ; latence p95 x86 vs ARM à précision égale (FP32 / INT8) ; énergie par inférence vs mAP (front de Pareto) ; FPS soutenus vs puissance ; tableau exigences × configurations.
+L'exigence énergie porte sur le surcroît de puissance dû à la détection (puissance en charge − puissance idle du calculateur, mesurées au TC66C). Pour chaque configuration, on en déduit l'autonomie du robot : T = 16 Wh / (P_reste + P_det). Une configuration qui remplace le Pi 4 (Pi 5 + Hailo) compte la puissance totale de la nouvelle carte, idle compris.
+
+### Budget de temps : réagir à un stop
+
+Le robot doit être arrêté avant la ligne d'arrêt. La distance dont il dispose, divisée par sa vitesse, donne le temps total de réaction, dont la détection n'est qu'une partie.
+
+| Grandeur | Valeur | Source |
+| --- | --- | --- |
+| Vitesse de croisière v | 0,2 m/s (maximum du Burger : 0,22 m/s) | trafficBot, fiche ROBOTIS |
+| Distance de détection fiable d_det | 0,5 m (panneau de 10 cm ≈ 63 px à l'entrée 320 avec la caméra OV5647, champ ≈ 54°) | calcul, à mesurer sur le circuit |
+| Distance d'arrêt voulue d_arrêt | 0,15 m avant le panneau | règle du circuit, à confirmer avec trafficBot |
+| Distance de freinage d_frein | ≈ 0,02 m | hypothèse, à mesurer |
+| Distance disponible | d_det − d_arrêt − d_frein ≈ 0,33 m, soit ≈ 1,65 s à 0,2 m/s | calcul |
+| Vote sur 3 images avant de décider | 2 périodes d'image, soit 0,4 s à 5 FPS | choix (filtre les faux positifs) |
+| Décision et commande (FSM, `cmd_vel`) | ≈ 0,1 s | hypothèse, à mesurer côté trafficBot |
+| Reste pour la latence capture → détection | ≈ 1,15 s | calcul |
+
+On prend un facteur de sécurité d'environ 4 (panneau détecté plus tard que prévu, image ratée, sortie du champ de la caméra en approche), d'où p95 ≤ 250 ms et p99 ≤ 400 ms. L'ancien seuil de 100 ms n'était pas justifié : le resserrer sans raison écarterait des configurations plus lentes mais plus sobres, qui tiennent l'exigence. À titre de repère, 500 ms à 0,2 m/s font déjà 10 cm parcourus sans réaction, près d'un tiers de la distance disponible.
+
+### Exigences
+
+| Type | Exigence | Justification | Dimension du benchmark |
+| --- | --- | --- | --- |
+| Fonctionnelle | 6 classes : `stop`, `sens_interdit`, `interdit_gauche`, `interdit_droite`, `feu_rouge` (rouge ou orange), `feu_vert` | panneaux et feu du circuit (trafficBot) | modèle, dataset |
+| Fonctionnelle | rappel ≥ 95 % par image sur les classes critiques (`stop`, `sens_interdit`, `interdit_gauche`, `interdit_droite`, `feu_rouge`) | un panneau manqué = une infraction ; le panneau est vu sur plusieurs images, donc 5 % d'erreur par image est rattrapé par le vote | rappel par classe |
+| Fonctionnelle | mAP@0.5 ≥ 85 % | qualité globale (exemple du cours) ; les classes critiques sont tenues par le rappel | mAP |
+| Fonctionnelle | confusion gauche / droite < 5 % ; rouge / vert < 1 % | tourner du mauvais côté est rattrapable par le vote ; passer au rouge est la faute la plus grave | matrice de confusion |
+| Fonctionnelle | objets dès 32 × 32 px à l'entrée du modèle | marge sous les ≈ 63 px du panneau à d_det = 0,5 m | résolution |
+| Optimisation | perte INT8 vs FP32 ≤ 1 point de mAP | exemple du cours ; la quantification ne doit pas faire passer sous 85 % | précision, mAP sur la cible |
+| Temps réel | capture → détection p95 ≤ 250 ms, p99 ≤ 400 ms | budget de temps ci-dessus | latence pipeline (p50/p95/p99) |
+| Temps réel | ≥ 5 FPS tenus 10 min, < 5 % d'images perdues | 3 images pour le vote en 0,4 s, ≈ 8 images dans la fenêtre de 1,65 s | FPS soutenus, images perdues |
+| Énergie | surcroît de puissance de la détection ≤ P_det_max, autonomie du robot ≥ 1 h | budget global ci-dessus | puissance idle et en charge, énergie par inférence, autonomie déduite |
+| Thermique | pas de throttling après 10 min de charge | une baisse de fréquence en cours de démo ferait sortir du budget de temps | température, fréquence CPU, drapeaux de throttling |
+| Mémoire | RSS ≤ 500 Mo | le Pi 4 de 4 Go fait aussi tourner ROS2, le suivi de ligne et la FSM | mémoire max |
+| Coût | coût par configuration (carte + accélérateur + caméra) | critère de choix demandé par le cours | coût unitaire |
+| Intégration, robustesse | intégration dans trafficBot sans retouche ; 0 crash sur 10 min | une démo ne doit pas planter | couverture d'opérateurs, temps de chargement, stabilité sur un run long |
+
+**Abaques visés** : latence p95 vs résolution par machine ; latence p95 x86 vs ARM à précision égale (FP32 / INT8) ; énergie par inférence vs mAP (front de Pareto) ; autonomie du robot vs rappel des classes critiques, un point par configuration ; FPS soutenus vs puissance ; tableau exigences × configurations.
+
+**Question type à laquelle le benchmark répond** : « pour passer de 1 h à 1 h 30 d'autonomie avec la même batterie, que faut-il changer dans la détection (modèle, précision, résolution, carte), et que perd-on en rappel ? »
 
 ---
 
@@ -106,7 +146,7 @@ Le Dell XPS et le MacBook M5 ne sont pas mesurables avec le TC66C : on y compare
 - **Chronomètre** : `time.perf_counter_ns()`, appels synchrones, un horodatage par étage.
 - **Warm-up** : les 50 premières inférences sont écartées.
 - **Runs** : ≥ 1000 images par run, chaque échantillon est gardé (CSV).
-- **Scénarios** : *single-stream* (débit maximal) et *cadencé caméra* (10 FPS imposés).
+- **Scénarios** : *single-stream* (débit maximal) et *cadencé caméra* (5 FPS imposés, seuil de l'exigence, puis 10 FPS).
 
 **Puissance et énergie**
 
@@ -124,6 +164,7 @@ Le Dell XPS et le MacBook M5 ne sont pas mesurables avec le TC66C : on y compare
 - **Mêmes données** : même jeu de calibration et même jeu de test sur chaque machine.
 - **Précision sur la cible** : mAP recalculée sur les sorties du modèle compilé, pas sur celles du modèle PC.
 - **Seuil de qualité** : on écarte des abaques toute configuration avec une perte > 1 point de mAP vs FP32 ou un rappel < 95 % sur une classe critique.
+- **Exigence non tenue** : si aucune configuration ne tient une exigence, on le dit et on explique pourquoi (seuil trop serré, matériel, modèle), plutôt que de l'écarter en silence. On indique ce qu'il faudrait changer (budget, batterie, carte) pour la tenir.
 - **Répétitions** : 5 runs indépendants par configuration.
 - **Résumés** : médiane + IQR ; percentiles p50 / p95 / p99 pour la latence.
 - **Figures** : CDF de latence, box plots, latence empilée par étage, front de Pareto latence × énergie × mAP, tableau exigences × configurations.
@@ -143,11 +184,11 @@ Le Dell XPS et le MacBook M5 ne sont pas mesurables avec le TC66C : on y compare
 
 | Étape | Choix pour « détection de panneaux et de feux sur le TurtleBot3 » |
 | --- | --- |
-| 1 Goal | p95 ≤ 100 ms capture → détection, ≥ 10 FPS soutenus, mAP@0.5 ≥ 85 %, rappel ≥ 95 % sur les classes critiques, perte INT8 ≤ 1 point, RSS ≤ 500 Mo, sans throttling. Abaques de latence, puissance et mAP par machine |
+| 1 Goal | Budgets déduits du robot : autonomie ≥ 1 h (sous-budget de puissance pour la détection), p95 ≤ 250 ms capture → détection (distance d'arrêt à 0,2 m/s), ≥ 5 FPS soutenus, mAP@0.5 ≥ 85 %, rappel ≥ 95 % sur les classes critiques, perte INT8 ≤ 1 point, RSS ≤ 500 Mo, sans throttling. Abaques de latence, puissance, autonomie et mAP par machine |
 | 2 Workload | YOLO nano INT8/FP32 en 320 (variante 640), jeu de test figé de panneaux imprimés réels + Gazebo ; séquence enregistrée rejouée pour les comparaisons, caméra live sur les Pi pour valider capture → détection |
 | 3 Variables | Fixées : modèle, jeu de test, batch 1. Variées : machine (Dell XPS x86, MacBook M5 ARM, Pi 4, Pi 5, Pi 5 + Hailo), architecture x86 / ARM, précision, runtime, résolution 320 ou 640 |
 | 4 Metrics | Latence pipeline p50/p95/p99, temps par étage, FPS soutenus, images perdues, puissance, mJ par inférence, mAP sur cible, RSS, température |
 | 5 Setup | TC66C en point B, même alimentation et même refroidissement, governor `performance`, lien PCIe relevé, idle journalisé |
-| 6 Measure | Warm-up, ≥ 1000 images par run, 10 min par configuration, single-stream et cadencé 10 FPS, horodatages par étage, puissance journalisée en parallèle |
+| 6 Measure | Warm-up, ≥ 1000 images par run, 10 min par configuration, single-stream et cadencé 5 puis 10 FPS, horodatages par étage, puissance journalisée en parallèle |
 | 7 Analyze | 5 répétitions, médiane + IQR, CDF de latence, perte vs FP32, front de Pareto énergie × mAP |
 | 8 Report | Dépôt avec scripts, versions, logs bruts, README et abaques |
