@@ -34,7 +34,7 @@ Le modèle est utilisé par le repo jumeau [`trafficBot`](https://github.com/Mat
 | Étape | Choix |
 | --- | --- |
 | Variables fixées | modèle, dataset de test, batch 1, nombre de runs, refroidissement |
-| Variables étudiées | machine, architecture (x86 / ARM), accélérateur (CPU ou Hailo), précision (FP32 / INT8), runtime (ONNX Runtime, LiteRT, HailoRT), résolution d'entrée (320 / 640), cadence (max, 10, 5 FPS) |
+| Variables étudiées | machine, architecture (x86 / ARM), accélérateur (CPU commun, puis meilleur accélérateur de chaque machine : GPU ou OpenVINO, Core ML, XNNPACK, Hailo-8L), précision (FP32 / FP16 / INT8), runtime (ONNX Runtime, TensorRT ou OpenVINO, Core ML, LiteRT, HailoRT), résolution d'entrée (320 / 640), cadence (max, 10, 5 FPS) |
 | Métriques | latence p50/p95/p99 (inférence seule et pipeline complet), FPS soutenus, mémoire max (RSS), temps de chargement, température et throttling, mAP mesurée sur la cible |
 | Énergie | sur les Pi : JT-TC66C en point B (enregistrement de la trace par son logiciel, horodatée pour l'aligner sur les runs), recoupé avec `vcgencmd pmic_read_adc` sur le Pi 5 et `hailortcli` pour la température du Hailo ; puissance idle mesurée 60 s avant, Hailo branché et caméra arrêtée, puis 60 s caméra seule ; énergie par inférence |
 | Mesure | warm-up écarté, ≥ 60 s par configuration, timestamps par étape, mêmes images rejouées sur chaque machine |
