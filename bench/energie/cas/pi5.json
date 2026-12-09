@@ -1,0 +1,13 @@
+{
+  "machine": "pi5",
+  "repetitions": 3,
+  "repos_s": 60,
+  "cas": [
+    {"nom": "idle", "commande": ["sleep", "120"]},
+    {"nom": "camera", "commande": ["rpicam-hello", "-t", "60000", "--nopreview"]},
+    {"nom": "cpu4", "commande": ["python3", "{dir}/burn.py", "60", "4"]},
+    {"nom": "hailo_yolov6n", "commande": ["hailortcli", "run", "/usr/share/hailo-models/yolov6n_h8l.hef", "-t", "60"]},
+    {"nom": "pipeline_yolov8s", "commande": ["rpicam-hello", "-t", "60000", "--nopreview", "--verbose", "2",
+      "--post-process-file", "/usr/share/rpi-camera-assets/hailo_yolov8_inference.json"]}
+  ]
+}
