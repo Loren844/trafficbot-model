@@ -82,7 +82,7 @@ Sources : [fiche technique du TurtleBot3, ROBOTIS](https://emanual.robotis.com/d
 
 | Fixées (contrôlées) | Variées (indépendantes) | Mesurées (dépendantes) |
 | --- | --- | --- |
-| Architecture YOLO nano, jeu de test figé, prétraitement (`preprocess.py`), batch 1, nombre de runs, refroidissement, image OS, température ambiante relevée | Machine (Dell XPS, MacBook M5, Pi 4, Pi 5), architecture CPU (x86 Intel / ARM), accélérateur (CPU, GPU NVIDIA ou OpenVINO, Core ML, XNNPACK, Hailo-8L), précision (FP32 / FP16 / INT8), runtime (ONNX Runtime, TensorRT ou OpenVINO, Core ML, TFLite, HailoRT), résolution (320 / 640), cadence (max, 10, 5 FPS) | Latence par étage, FPS, puissance, énergie / inférence, mémoire, temps de chargement, mAP, température, couverture d'opérateurs de chaque accélérateur |
+| Architecture YOLO nano, jeu de test figé, prétraitement (`preprocess.py`), batch 1, nombre de runs, refroidissement, image OS, température ambiante relevée | Machine (Dell XPS, MacBook M5, Pi 4, Pi 5), architecture CPU (x86 Intel / ARM), accélérateur (CPU, GPU NVIDIA, Core ML, XNNPACK, Hailo-8L), précision (FP32 / FP16 / INT8), runtime (ONNX Runtime, TensorRT, Core ML, TFLite, HailoRT), résolution (320 / 640), cadence (max, 10, 5 FPS) | Latence par étage, FPS, puissance, énergie / inférence, mémoire, temps de chargement, mAP, température, couverture d'opérateurs de chaque accélérateur |
 
 - **Modèle** : YOLO nano, présent sur tous les runtimes et dans le Hailo Model Zoo. Entrée 320 × 320, variante 640. Chaque conversion, quantification et compilation est journalisée.
 - **Données** : pré-entraînement sur des recadrages du Mapillary Traffic Sign Dataset (4 classes de panneaux), puis réglage fin sur les images Gazebo du circuit, annotées automatiquement par projection des panneaux (6 classes). Images de la Pi Camera pour vérifier le passage simulation → réel. Version figée, split par run avec graine, checksums SHA-256.
@@ -98,7 +98,7 @@ Sources : [fiche technique du TurtleBot3, ROBOTIS](https://emanual.robotis.com/d
 | --- | --- | --- | --- | --- |
 | Machine | Architecture | Niveau 1 : référence commune | Niveau 2 : accélération matérielle | Précisions (niveau 2) | Résolutions |
 | --- | --- | --- | --- | --- | --- |
-| Dell XPS (Intel) | x86-64 | ONNX Runtime CPU, FP32 / INT8 | GPU NVIDIA via TensorRT (si présent, à confirmer), sinon OpenVINO (CPU / iGPU Intel, VNNI) | FP16, INT8 | 320, 640 |
+| Dell XPS (Intel) | x86-64 | ONNX Runtime CPU, FP32 / INT8 | GPU NVIDIA via TensorRT | FP16, INT8 | 320, 640 |
 | MacBook M5 | ARM64 (Apple Silicon) | ONNX Runtime CPU, FP32 / INT8 | Core ML (GPU + Neural Engine, `MLComputeUnits=ALL`) | FP16 | 320, 640 |
 | Pi 4 (4 Go) | ARM64 (Cortex-A72) | ONNX Runtime CPU, FP32 / INT8 | pas d'accélérateur utilisable : SIMD NEON via TFLite XNNPACK | INT8 | 320, 640 |
 | Pi 5 | ARM64 (Cortex-A76) | ONNX Runtime CPU, FP32 / INT8 | SIMD NEON (dotprod) via TFLite XNNPACK | INT8 | 320, 640 |
@@ -211,7 +211,7 @@ La mAP de la phase A se mesure une fois par export (sur le jeu de test figé), p
 | --- | --- |
 | 1 Goal | Quelle configuration tient le budget du robot avec le meilleur rappel ? Budgets déduits du robot : autonomie ≥ 1 h 45 au lieu de 2 h 30 sans détection (sous-budget ≈ 3 W au TC66C, caméra comprise), p95 ≤ 250 ms capture → détection (distance d'arrêt à 0,2 m/s), ≥ 5 FPS soutenus, mAP@0.5 ≥ 85 %, rappel ≥ 95 % sur les classes critiques, perte INT8 ≤ 1 point, RSS ≤ 500 Mo, sans throttling. Abaques de latence, puissance, autonomie et mAP par machine |
 | 2 Workload | YOLO nano INT8/FP32 en 320 (variante 640), jeu de test figé de panneaux imprimés réels + Gazebo ; séquence enregistrée rejouée pour les comparaisons, caméra live sur les Pi pour valider capture → détection |
-| 3 Variables | Fixées : modèle, jeu de test, batch 1. Variées : machine (Dell XPS x86, MacBook M5 ARM, Pi 4, Pi 5, Pi 5 + Hailo), architecture x86 / ARM, accélérateur (CPU commun, puis meilleur accélérateur de chaque machine : GPU / OpenVINO, Core ML, XNNPACK, Hailo-8L), précision, runtime, résolution 320 ou 640, cadence max / 10 / 5 FPS |
+| 3 Variables | Fixées : modèle, jeu de test, batch 1. Variées : machine (Dell XPS x86, MacBook M5 ARM, Pi 4, Pi 5, Pi 5 + Hailo), architecture x86 / ARM, accélérateur (CPU commun, puis meilleur accélérateur de chaque machine : GPU NVIDIA, Core ML, XNNPACK, Hailo-8L), précision, runtime, résolution 320 ou 640, cadence max / 10 / 5 FPS |
 | 4 Metrics | Latence pipeline p50/p95/p99, temps par étage, FPS soutenus, images perdues, puissance, mJ par inférence, mAP sur cible, RSS, température |
 | 5 Setup | TC66C en point B, même alimentation et même refroidissement, governor `performance`, lien PCIe relevé, idle journalisé |
 | 6 Measure | Phase A latence (28 configurations × 5, débit max, niveaux 1 et 2), phase B énergie (3 configurations × 3 cadences × 5 × 60 s), phase C endurance (3 × 10 min) ; idle caméra arrêtée puis caméra seule ; horodatages par étage, puissance journalisée en parallèle |
