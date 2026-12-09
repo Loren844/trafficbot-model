@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-26T22:26:51+01:00",
+  "machine": "pi4",
+  "hote": "pi4-bench",
+  "noyau": "6.18.50+rpt-rpi-v8",
+  "modele": "Raspberry Pi 4 Model B Rev 1.5",
+  "governor": "performance",
+  "eth0": "up",
+  "wifi": "no:iPhone p1 ; no:eduroam ; no:ubiwifi ; yes:Unice-HotSpot ; no:Galaxy A16 ; no:lmg ; no:Unice-HotSpot ; no:eduroam ; no:eduroam ; no:Unice-HotSpot",
+  "tc66c": {
+    "modele": "TC66",
+    "version": "1.18",
+    "serie": 56646
+  },
+  "hz": 1.0,
+  "port": "/dev/ttyACM0",
+  "commit": "",
+  "fin": "2026-11-26T22:47:13+01:00",
+  "mesures_tc66c": 1223,
+  "erreurs_lecture": 0,
+  "intervalle_median_ms": 1008,
+  "P_idle_W": 2.572,
+  "courant_max_A": 1.2276
+}

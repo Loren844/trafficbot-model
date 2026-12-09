@@ -1,0 +1,17 @@
+[0:32:09.953753429] [9973]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:32:09.961964027] [9976]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:32:09.971966184] [9976]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/ov5647.json
+[0:32:09.979325244] [9976]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36' for pipeline handler rpi/pisp
+[0:32:09.979388710] [9976]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 to CFE device /dev/media0 and ISP device /dev/media1 using PiSP variant BCM2712_C0
+Postprocessing requested lores: 640x640 BGR888
+Reading post processing stage "hailo_yolo_inference"
+Reading post processing stage "object_detect_draw_cv"
+Mode selection for 1296:972:12:P
+    SGBRG10_CSI2P,640x480/0 - Score: 3296
+    SGBRG10_CSI2P,1296x972/0 - Score: 1000
+    SGBRG10_CSI2P,1920x1080/0 - Score: 1349.67
+    SGBRG10_CSI2P,2592x1944/0 - Score: 1567
+Stream configuration adjusted
+[0:32:10.034249556] [9973]  INFO Camera camera.cpp:1216 configuring streams: (0) 1296x972-YUV420/sYCC (1) 640x640-BGR888/sRGB (2) 1296x972-GBRG_PISP_COMP1/RAW
+[0:32:10.034334208] [9976]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 - Selected sensor format: 1296x972-SGBRG10_1X10/RAW - Selected CFE format: 1296x972-PC1g/RAW
+Hailo device: HAILO8L
