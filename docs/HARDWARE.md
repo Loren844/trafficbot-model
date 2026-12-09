@@ -19,7 +19,7 @@ alimentation USB-C 5 V ──► JT-TC66C (point B) ──► Raspberry Pi (cart
 | Courant maximal mesuré | 1,48 A (7,5 W), sur toute la session, soit 30 % de la plage |
 | Échantillonnage | 1 échantillon par seconde dans l'export `.xlsx` (vérifié : `t` = 0, 1, 2, …). L'écran du wattmètre se rafraîchit à 2 Hz selon la fiche |
 | Liaison de données | Bluetooth vers l'application TC66C ; le port micro-USB latéral n'est pas utilisé (pas de câble) |
-| Cartes | Pi 5 + Hailo-8L (13 TOPS) + caméra OV5647 (adaptateur 22 broches), mesuré le 2 décembre 2026. Pi 4 : **À relever** |
+| Cartes | Pi 5 + Hailo-8L (13 TOPS) + caméra OV5647 (adaptateur 22 broches), mesuré le 2 décembre 2026. Pi 4 : mesuré le 9 décembre 2026 (voir plus bas) |
 | Refroidissement | Pi 5 : ventilateur actif (~2100 tr/min) pendant toutes les mesures ; Hailo : dissipateur passif. Pi 4 : dissipateurs métalliques passifs, sans ventilateur |
 | Réseau pendant les mesures | Wi-Fi allumé (hotspot iPhone), pas de câble Ethernet, session SSH ouverte. Même réglage à garder sur le Pi 4 |
 | Alimentation (modèle), position du switch PWR/PD du wattmètre | **À relever** |
@@ -36,6 +36,24 @@ Le refroidissement, l'alimentation, les câbles et le réseau ne changent pas pe
 - Les capteurs internes (`vcgencmd pmic_read_adc` sur Pi 5, RAPL sur x86, `powermetrics` sur Mac) donnent la puissance de composants, pas de la carte : ils ne sont **pas comparables** au TC66C ni entre eux.
 
 ## Méthode
+
+### Lecture directe par le port micro-USB (à privilégier)
+
+Le port micro-USB latéral du TC66C est un port série. `bench/energie/mesurer.py` l'interroge plusieurs fois par seconde et enchaîne tous les cas d'un fichier JSON (`bench/energie/cas/pi4.json`, `pi5.json`), en alternance et avec des répétitions.
+
+```bash
+python3 bench/energie/mesurer.py --cas bench/energie/cas/pi5.json --repetitions 5
+```
+
+- Brancher le câble micro-USB **sur le Pi mesuré** : le wattmètre et les runs partagent alors la même horloge, il n'y a plus de marqueur à repérer ni d'export à faire. Le port est détecté seul (`/dev/ttyACM0` sous Linux, `/dev/cu.usbmodem*` sous macOS), et il faut fermer l'application TC66C (une seule liaison à la fois).
+- Le script n'a aucune dépendance (AES et port série en Python standard) et tourne donc sur un Pi sans internet.
+- Il enregistre : `tc66c_brut.csv` (tension, courant, puissance, résistance, températures, D+/D−, compteurs mAh/mWh), `echantillons.csv` (puissance étiquetée par run), `runs/<n>_<cas>_rep<r>/` (température, fréquence ARM, throttling, ventilateur, PMIC sur Pi 5, sortie de la commande), `resume_runs.csv` (puissance, énergie, surcoût vs idle, images, FPS, mJ par image, température max, throttling), `resume_cas.csv` (médiane et quartiles sur les répétitions) et `meta.json` (machine, noyau, governor, Wi-Fi, Ethernet, version du wattmètre, intervalle réel entre deux mesures, courant maximal).
+- Les images et les FPS sont lus dans la sortie de `rpicam-hello --verbose 2` et de `hailortcli run` ; un cas peut aussi donner son nombre d'inférences (`"images": N`).
+- Le protocole du TC66C (commande `getva`, clé AES fixe, trois blocs `pac1`/`pac2`/`pac3`) vient de projets publics ([TheHWcave/TC66](https://github.com/TheHWcave/TC66), [savrcbl/tc66-serial](https://github.com/savrcbl/tc66-serial), [sigrok](https://sigrok.org/wiki/RDTech_TC66C)). Il est testé sans matériel (`bench/energie/test_tc66c.py`, contre un faux wattmètre) et a été vérifié sur un vrai TC66C (v1.18) branché sur un Pi 4 : `python3 bench/energie/tc66c.py --secondes 10` pour le refaire.
+- **Interroger plus vite fausse la mesure : rester à 1 lecture par seconde.** Comparaison alternée sur le Pi 4 au repos, 3 tours de 45 s : 2,52 / 2,48 / 2,59 W à 1 Hz, 2,88 / 2,87 / 2,92 W à 10 Hz, soit environ +0,35 W à chaque tour. Ce n'est pas le calcul (décodage allégé : 0,9 ms par lecture sur Pi 4, contre 25 ms au premier essai), mais l'échange USB lui-même. À 1 Hz, l'idle (≈ 2,5 W) reste proche de celui relevé avec l'application sans câble (2,4 W). Le décalage résiduel est constant : il s'annule dans les surcoûts (P − P_idle) et l'énergie par inférence, à condition de garder la même fréquence d'interrogation dans toute la campagne. `mesurer.py` interroge à 1 Hz par défaut.
+- Fréquence réelle : le TC66C répond en 60 à 80 ms, soit au moins 8 à 10 lectures par seconde, contre 1 par seconde dans l'export de l'application.
+
+### Lecture par Bluetooth et marqueur (méthode des premières mesures du Pi 5)
 
 Une série de runs est mesurée par **un seul enregistrement continu** du TC66C, exporté à la fin ; on évite d'exporter en cours de série (l'application se fige).
 
@@ -69,6 +87,20 @@ Le pipeline est `rpicam-hello` avec le post-traitement Hailo YOLOv8s (modèle d'
 - Seule la moyenne sur 3 répétitions est donnée pour idle, caméra et pipeline ; le CPU 4 cœurs et le Hailo seul n'ont qu'une mesure et le protocole demande 5 répétitions (médiane et IQR) pour la campagne.
 
 Données : `logs/processed/power_runs_summary.csv` (une ligne par run) et `power_samples.csv` (échantillons à 1 Hz avec leur run et leur phase), calculés depuis `logs/raw/`.
+
+## Mesures : Pi 4 + caméra (9 décembre 2026)
+
+Première campagne par lecture USB directe (`mesurer.py --cas bench/energie/cas/pi4.json`, interrogation à 1 Hz), 3 répétitions par cas, brut dans `logs/raw/pi4_campagne_20261209/`. Conditions : caméra OV5647, Ethernet et Wi-Fi `Unice-HotSpot` actifs (non comparable en absolu au Pi 5, qui n'avait que le Wi-Fi : seuls les écarts le sont), pas de ventilateur, aucun throttling.
+
+| Cas | Puissance médiane | Q1–Q3 | Surcoût vs idle | Temp. max |
+|---|---|---|---|---|
+| idle (120 s) | 2,578 W | 2,563–2,583 | – | 56 °C |
+| caméra seule (60 s) | 2,935 W | 2,912–2,936 | +0,36 W | 53 °C |
+| CPU 4 cœurs (`burn.py`, 60 s) | 5,984 W | 5,974–6,007 | +3,41 W | 74 °C |
+
+Courant maximal 1,23 A, 1223 mesures, 0 erreur de lecture, intervalle médian 1,008 s.
+
+Limites : pas de cas YOLO ni Hailo (le Pi 4 n'a ni onnxruntime ni accélérateur), donc pas d'énergie par image ; 3 répétitions au lieu des 5 du protocole ; modèle de la carte absent de `meta.json`.
 
 ## À faire
 

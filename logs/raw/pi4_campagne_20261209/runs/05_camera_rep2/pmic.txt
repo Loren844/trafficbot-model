@@ -1,0 +1,186 @@
+# 1795729023.124
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729024.134
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729025.143
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729026.152
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729027.161
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729028.169
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729029.178
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729030.187
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729031.197
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729032.206
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729033.216
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729034.225
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729035.234
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729036.243
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729037.252
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729038.261
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729039.270
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729040.278
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729041.287
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729042.296
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729043.305
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729044.314
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729045.322
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729046.332
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729047.341
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729048.351
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729049.360
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729050.370
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729051.378
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729052.387
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729053.396
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729054.405
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729055.665
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729056.674
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729057.683
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729058.692
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729059.702
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729060.712
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729061.721
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729062.730
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729063.739
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729064.749
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729065.757
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729066.767
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729067.776
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729068.785
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729069.793
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729070.802
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729071.811
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729072.821
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729073.830
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729074.840
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729075.849
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729076.858
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729077.867
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729078.876
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729079.885
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729080.894
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729081.902
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729082.911
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729083.920
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
+# 1795729084.929
+vc_gencmd_read_response returned -1
+error=1 error_msg="Command not registered"
