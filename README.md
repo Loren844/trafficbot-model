@@ -6,7 +6,7 @@ Ce dépôt contient le modèle de détection des panneaux et des feux utilisé p
 
 ## Classes détectées
 
-`stop`, `sens_interdit`, `interdit_gauche`, `interdit_droite`, `feu_rouge` (rouge ou orange), `feu_vert` ; `passage_pieton` en option
+`stop`, `no_entry`, `no_turn_left`, `no_turn_right`, `red_light` (rouge ou orange), `green_light` ; `passage_pieton` en option
 
 ## Machines du benchmark
 
