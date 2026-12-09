@@ -1,4 +1,5 @@
-# PLACEHOLDER: Gazebo auto-labelled frames, not recorded yet.
+# Gazebo auto-labelled frames, split by robot pose. Superseded by gazebo_v2.yaml: here the test frames
+# are near-copies of training frames (84 % have a train frame < 2 cm away), so scores are inflated.
 # Expected build (see src/train/README.md):
 #   python src/data-prep/build_dataset.py --sources data/interim/gazebo --name gazebo_v1
 # Same layout and class ids as every other processed version. Change only `path` if another name is used.

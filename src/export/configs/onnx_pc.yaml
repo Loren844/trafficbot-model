@@ -1,0 +1,9 @@
+# What a Windows PC can build: ONNX only (TFLite and HEF need Linux, see src/export/README.md).
+targets: [onnx:fp32, onnx:fp16, onnx:int8]
+calibration:
+  source: data/processed/gazebo_v2_lights/calibration.txt
+  max_images: 300
+evaluate:
+  data: src/train/datasets/gazebo_v2_lights.yaml
+  split: test
+simplify: true

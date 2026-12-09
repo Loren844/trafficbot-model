@@ -11,16 +11,54 @@ d'aspect conservé, bandes grises 114), BGR → RGB, valeurs dans [0, 1]. Par d�
 Depuis la racine du dépôt, dans le venv :
 
 ```bash
-python src/demo/webcam.py                                   # poids 320 (runs/train/pretrain_mtsd/yolo11n_320)
-python src/demo/webcam.py --imgsz 640                       # variante 640
+python src/demo/webcam.py                                   # menu : choisir le modèle (Entrée = local 320)
+python src/demo/webcam.py --list-models                     # lister les modèles trouvés
+python src/demo/webcam.py --model colab                     # numéro, nom ou partie unique du nom
+python src/demo/webcam.py --imgsz 640                       # run local entraîné en 640
 python src/demo/webcam.py --weights chemin/vers/best.pt --imgsz 320 --conf 0.4
 python src/demo/webcam.py --device 0                        # GPU
 python src/demo/webcam.py --source 1                        # autre caméra, ou un fichier vidéo
 python src/demo/webcam.py --no-show --max-frames 50         # test sans fenêtre
+python src/demo/webcam.py --source pi                       # caméra du Pi de test, via SSH (voir plus bas)
 ```
 
+## Caméra du Raspberry Pi
+
+`--source` accepte aussi la caméra Pi (code dans `picam.py`) :
+
+- `--source pi` : depuis le PC, le Pi `admin@pi5-bench.local` filme avec `rpicam-vid` et envoie un flux MJPEG
+  par SSH. Il faut une connexion par clé (`ssh admin@pi5-bench.local` sans mot de passe). Autre Pi :
+  `--source ssh://user@hôte`, ou la variable `TRAFFICBOT_PI`.
+- `--source picam` : quand le script tourne sur le Pi lui-même, images lues avec Picamera2
+  (`sudo apt install python3-picamera2`, venv créé avec `--system-site-packages`). OpenCV ne sait pas lire
+  la caméra Pi par `/dev/video*`.
+
+`--width` / `--height` règlent la résolution demandée au capteur (640×480 par défaut, jusqu'à 62 FPS sur
+l'ov5647). Par SSH, les images passent en JPEG (qualité 90) et le réseau ajoute un délai qui n'est pas
+compté dans la latence affichée. Seule l'image la plus récente est gardée, donc le flux ne prend pas de
+retard si le modèle est plus lent que la caméra.
+
 Touches : `q` / Échap pour quitter, `s` pour une capture (dans `runs/demo/`), `+` / `-` pour changer le seuil
-de confiance, `r` pour remettre les effets à zéro, `p` pour afficher les effets courants sous forme `--fx`.
+de confiance, `r` pour remettre les effets à zéro, `p` pour afficher les effets courants sous forme `--fx`,
+`m` pour passer au modèle suivant, `1`–`9` pour choisir un modèle de la liste, `l` pour relire les dossiers
+de modèles (un nouveau run, par exemple Colab qui vient de se synchroniser, apparaît sans relancer).
+
+## Modèles
+
+Le script liste les `weights/best.pt` de chaque run (`<racine>/train/<étape>/<run>/`, runs `_smoke` ignorés)
+et les `.onnx`, dans deux racines :
+
+- `runs/` du dépôt (entraînements locaux), noms `local:...` ;
+- le dossier des runs Colab synchronisé par Google Drive, noms `colab:...`. Par défaut
+  `G:\My Drive\trafficbot\runs` ; sinon `--colab-dir <dossier>` ou la variable `TRAFFICBOT_COLAB_RUNS`.
+
+La taille d'entrée de chaque modèle est lue dans le `args.yaml` de son run (`--imgsz` la force). Un run
+Colab encore en cours est utilisable : c'est son meilleur `best.pt` du moment. Le modèle courant est
+affiché en haut de l'image.
+
+Si la fenêtre ne s'ouvre pas avec « The function is not implemented » : `albumentations` a installé
+`opencv-python-headless` par-dessus `opencv-python`. Correction :
+`python -m pip install --force-reinstall --no-deps opencv-python`.
 
 ## Effets caméra
 

@@ -18,3 +18,8 @@ __pycache__/
 *.pt
 *.onnx
 .DS_Store
+# Model releases are versioned (Git LFS, see .gitattributes); training runs stay ignored above.
+!models/**/*.pt
+!models/**/*.onnx
+*.log
+*.whl

@@ -1,0 +1,5 @@
+# Model releases are stored with Git LFS (git lfs install once per clone).
+models/**/*.pt filter=lfs diff=lfs merge=lfs -text
+models/**/*.onnx filter=lfs diff=lfs merge=lfs -text
+models/**/*.tflite filter=lfs diff=lfs merge=lfs -text
+models/**/*.hef filter=lfs diff=lfs merge=lfs -text

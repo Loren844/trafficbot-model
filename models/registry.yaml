@@ -1,0 +1,21 @@
+# One entry per model release in models/<name>/, written by src/export/export.py.
+# Files: models/<name>/<precision>.<onnx|tflite|hef>, classes in models/labels.txt.
+releases:
+- name: v1_yolo11n_320
+  arch: yolo11n
+  imgsz: 320
+  source_run: finetune_gazebo/yolo11n_320_colab_lights
+  dataset: gazebo_v2_lights
+  test_mAP50: 0.9676
+  test_mAP50-95: 0.786
+  eval_split: src/train/datasets/gazebo_v2_lights.yaml:test
+  date: '2026-12-09'
+  files:
+  - fp16.onnx
+  - fp16.tflite
+  - fp32.onnx
+  - fp32.tflite
+  - int8.hef
+  - int8.onnx
+  - int8.tflite
+  - model.pt

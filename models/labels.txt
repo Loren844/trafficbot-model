@@ -1,0 +1,6 @@
+stop
+no_entry
+no_turn_right
+no_turn_left
+red_light
+green_light

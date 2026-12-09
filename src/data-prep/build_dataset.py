@@ -64,6 +64,9 @@ def main() -> None:
     ap.add_argument("--name", default="v0")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--ratios", type=float, nargs=3, default=[0.8, 0.1, 0.1], metavar=("TRAIN", "VAL", "TEST"))
+    ap.add_argument("--source-ratios", nargs=4, action="append", default=[], metavar=("SOURCE", "TRAIN", "VAL", "TEST"),
+                    help="ratios for one source (folder name), overriding --ratios; repeatable. "
+                         "E.g. --source-ratios gazebo_v3 0 0.5 0.5 keeps a whole source out of train")
     ap.add_argument("--calib-size", type=int, default=200)
     ap.add_argument("--link", action="store_true", help="hard-link instead of copying (same disk only)")
     args = ap.parse_args()
@@ -74,6 +77,9 @@ def main() -> None:
     if abs(sum(args.ratios) - 1) > 1e-6:
         sys.exit("--ratios must sum to 1")
 
+    source_ratios = {name: [float(x) for x in r] for name, *r in args.source_ratios}
+    if any(abs(sum(r) - 1) > 1e-6 for r in source_ratios.values()):
+        sys.exit("--source-ratios must sum to 1")
     rng = random.Random(args.seed)
     records = []
     for sdir in args.sources:
@@ -85,7 +91,7 @@ def main() -> None:
         for r in recs:
             r["_dir"] = sdir
             r["source"] = r.get("source") or sdir.name
-        assign_splits(recs, args.ratios, rng)
+        assign_splits(recs, source_ratios.get(sdir.name, args.ratios), rng)
         records += recs
 
     stems = [r["stem"] for r in records]
@@ -133,6 +139,7 @@ def main() -> None:
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "seed": args.seed,
         "ratios": dict(zip(SPLITS, args.ratios)),
+        "source_ratios": {k: dict(zip(SPLITS, v)) for k, v in source_ratios.items()},
         "classes": CLASSES,
         "sources": dict(Counter(r["source"] for r in records)),
         "splits": split_info,

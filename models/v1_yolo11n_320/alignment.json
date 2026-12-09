@@ -1,0 +1,100 @@
+{
+ "release": "v1_yolo11n_320",
+ "imgsz": 320,
+ "images": "data/processed/gazebo_v2_lights/images/test",
+ "n_images": 200,
+ "seed": 0,
+ "conf": 0.25,
+ "iou": 0.7,
+ "match_iou": 0.5,
+ "date_utc": "2026-12-09T10:43:23+00:00",
+ "files": {
+  "fp16.onnx": {
+   "score_abs_diff_max": 0.00664,
+   "score_abs_diff_mean": 0.0,
+   "box_abs_diff_px_mean": 0.019,
+   "cosine_similarity_min": 0.999999,
+   "detections_ref": 226,
+   "detections": 226,
+   "agreement": 1.0,
+   "extra_detections": 0,
+   "matched_iou_mean": 0.9963,
+   "matched_conf_diff_mean": 0.0002,
+   "threshold": 0.99,
+   "pass": true
+  },
+  "fp16.tflite": {
+   "score_abs_diff_max": 0.00633,
+   "score_abs_diff_mean": 0.0,
+   "box_abs_diff_px_mean": 0.001,
+   "cosine_similarity_min": 1.0,
+   "detections_ref": 226,
+   "detections": 226,
+   "agreement": 1.0,
+   "extra_detections": 0,
+   "matched_iou_mean": 0.9999,
+   "matched_conf_diff_mean": 0.0001,
+   "threshold": 0.99,
+   "pass": true
+  },
+  "fp32.onnx": {
+   "score_abs_diff_max": 1e-05,
+   "score_abs_diff_mean": 0.0,
+   "box_abs_diff_px_mean": 0.0,
+   "cosine_similarity_min": 1.0,
+   "detections_ref": 226,
+   "detections": 226,
+   "agreement": 1.0,
+   "extra_detections": 0,
+   "matched_iou_mean": 1.0,
+   "matched_conf_diff_mean": 0.0,
+   "threshold": 0.99,
+   "pass": true
+  },
+  "fp32.tflite": {
+   "score_abs_diff_max": 1e-05,
+   "score_abs_diff_mean": 0.0,
+   "box_abs_diff_px_mean": 0.0,
+   "cosine_similarity_min": 1.0,
+   "detections_ref": 226,
+   "detections": 226,
+   "agreement": 1.0,
+   "extra_detections": 0,
+   "matched_iou_mean": 1.0,
+   "matched_conf_diff_mean": 0.0,
+   "threshold": 0.99,
+   "pass": true
+  },
+  "int8.hef": {
+   "skipped": "a .hef runs on the Hailo-8L only (compare on the Pi 5)"
+  },
+  "int8.onnx": {
+   "score_abs_diff_max": 0.69328,
+   "score_abs_diff_mean": 3.5e-05,
+   "box_abs_diff_px_mean": 0.165,
+   "cosine_similarity_min": 0.998046,
+   "detections_ref": 226,
+   "detections": 229,
+   "agreement": 0.9956,
+   "extra_detections": 4,
+   "matched_iou_mean": 0.9797,
+   "matched_conf_diff_mean": 0.0177,
+   "threshold": 0.9,
+   "pass": true
+  },
+  "int8.tflite": {
+   "score_abs_diff_max": 0.7168,
+   "score_abs_diff_mean": 4.4e-05,
+   "box_abs_diff_px_mean": 0.257,
+   "cosine_similarity_min": 0.998283,
+   "detections_ref": 226,
+   "detections": 226,
+   "agreement": 0.9956,
+   "extra_detections": 1,
+   "matched_iou_mean": 0.9658,
+   "matched_conf_diff_mean": 0.028,
+   "threshold": 0.9,
+   "pass": true
+  }
+ }
+}

@@ -72,16 +72,33 @@ arch/taille), `--exist-ok` (écraser un run).
 
 Les poids COCO sont téléchargés une fois dans `weights/` (ignoré par git).
 
-## Ajouter le dataset Gazebo
+## Dataset Gazebo
 
-1. Exporter les images Gazebo auto-annotées dans `data/interim/gazebo/` : `images/*.jpg`, `labels/*.txt`
-   (format YOLO, identifiants de `classes.py`) et, si possible, `index.jsonl` avec un `group` par run
-   enregistré (pour qu'un même run ne soit jamais à la fois en train et en test).
-2. Construire la version figée :
-   `python src/data-prep/build_dataset.py --sources data/interim/gazebo --name gazebo_v1`
-3. Lancer l'étape 2. Pour un autre nom de version, modifier seulement `path` dans `datasets/gazebo_v1.yaml`
-   (ou copier ce fichier et pointer `data:` de la config dessus). Pour Gazebo + photos réelles, même chose
-   avec `--sources data/interim/gazebo data/interim/real`.
+Les enregistrements Gazebo (`sim_v1/`, `sim_v2/`, `sim_v3_murs/`... : `images/*.png`, `labels/*.txt`, `data.yaml`,
+`meta.csv`) se placent dans `data/raw/gazebo/`. Ensuite, depuis `src/data-prep` :
+
+```bash
+python convert_sim.py                                                       # -> data/interim/gazebo
+python build_dataset.py --sources ../../data/interim/gazebo --name gazebo_v1 --seed 2
+```
+
+- `convert_sim.py` remappe les classes **par nom** (`classes.SIM_MAP`) : l'ordre du simulateur n'est pas le
+  nôtre (2 = `interdit_gauche`, 3 = `interdit_droite` chez lui), convertit les PNG en JPEG, et groupe les images
+  par point de vue du robot (grille de 0,15 m et 15° sur la pose de `meta.csv`, commune à tous les
+  enregistrements) : deux images prises presque au même endroit, même dans deux enregistrements, restent dans le
+  même split.
+- `--seed 2` : la graine qui met des exemples de chaque classe en val et en test (avec 42, `no_entry` manquait
+  en val). Chaque classe n'est qu'un seul objet dans un seul monde : les scores sur ce test mesurent
+  l'adaptation au simulateur, pas la performance sur photos réelles.
+- Pour Gazebo + photos réelles : `--sources ../../data/interim/gazebo ../../data/interim/real`, nouvelle version.
+
+Réglage fin depuis le modèle pré-entraîné sur Colab (copié dans `weights/pretrained/`) :
+
+```bash
+python src/train/train.py --config src/train/configs/finetune_gazebo.yaml --weights weights/pretrained/pretrain_mtsd_yolo11n_320_colab.pt --tag from_colab
+```
+
+Sur Colab : `src/finetune-notebook.ipynb` (dataset à déposer dans `MyDrive/trafficbot/gazebo_v1.zip`).
 
 ## Choix de réglage
 

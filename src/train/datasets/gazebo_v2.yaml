@@ -1,0 +1,17 @@
+# Gazebo auto-labelled frames: train = sim_v1 + sim_v2, val/test = sim_v3_murs (world with walls, never trained on).
+# Build (from src/data-prep):
+#   python convert_sim.py --recordings sim_v1 sim_v2 --out ../../data/interim/gazebo_v1v2
+#   python convert_sim.py --recordings sim_v3_murs --out ../../data/interim/gazebo_v3 --group-prefix v3_
+#   python build_dataset.py --sources ../../data/interim/gazebo_v1v2 ../../data/interim/gazebo_v3 \
+#     --source-ratios gazebo_v1v2 1 0 0 --source-ratios gazebo_v3 0 0.5 0.5 --name gazebo_v2 --seed 0
+path: data/processed/gazebo_v2
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: stop
+  1: no_entry
+  2: no_turn_right
+  3: no_turn_left
+  4: red_light
+  5: green_light

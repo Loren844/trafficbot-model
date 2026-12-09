@@ -1,0 +1,18 @@
+# gazebo_v2 + 2,000 synthetic images of the printed paper lights pasted on MTSD street crops.
+# Same test split as gazebo_v2 (sim_v3_murs only), so the two are directly comparable.
+# Build (from src/data-prep), after the two convert_sim.py commands in gazebo_v2.yaml:
+#   python make_light_paste.py --count 2000
+#   python build_dataset.py --sources ../../data/interim/gazebo_v1v2 ../../data/interim/gazebo_v3 \
+#     ../../data/interim/light_paste --source-ratios gazebo_v1v2 1 0 0 --source-ratios gazebo_v3 0 0.5 0.5 \
+#     --source-ratios light_paste 0.9 0.1 0 --name gazebo_v2_lights --seed 0
+path: data/processed/gazebo_v2_lights
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: stop
+  1: no_entry
+  2: no_turn_right
+  3: no_turn_left
+  4: red_light
+  5: green_light
