@@ -16,10 +16,10 @@ Le modèle est utilisé par le repo jumeau [`trafficBot`](https://github.com/Mat
 ## Inclus (obligatoire)
 
 1. **Application et exigences** (étape 1 du protocole, détail dans [BENCHMARK.md](BENCHMARK.md)) :
-   - 6 classes : `stop`, `sens_interdit`, `interdit_gauche`, `interdit_droite`, `feu_rouge` (rouge ou orange), `feu_vert` ;
+   - 6 classes : `stop`, `no_entry`, `no_turn_left`, `no_turn_right`, `red_light` (rouge ou orange), `green_light` ;
    - mAP@0.5 ≥ 85 %, rappel ≥ 95 % sur les classes critiques, confusion gauche / droite < 5 %, confusion rouge / vert < 1 % ;
    - objets dès 32 × 32 px à l'entrée du modèle ;
-   - budgets déduits du robot : autonomie ≥ 1 h 45 avec détection, contre 2 h 30 sans (batterie du TurtleBot3), soit un sous-budget de ≈ 3,4 W pour la détection ;
+   - budgets déduits du robot : autonomie ≥ 1 h 45 avec détection, contre 2 h 30 sans (batterie du TurtleBot3), soit un sous-budget de ≈ 3,4 W côté batterie, ≈ 3 W mesuré au TC66C, caméra comprise ;
    - latence capture → détection p95 ≤ 250 ms et p99 ≤ 400 ms (distance d'arrêt devant un stop à 0,2 m/s), au moins 5 FPS soutenus pendant 10 min ;
    - perte de précision INT8 vs FP32 ≤ 1 point ;
    - RSS ≤ 500 Mo, pas de throttling après 10 min de charge.
@@ -34,9 +34,9 @@ Le modèle est utilisé par le repo jumeau [`trafficBot`](https://github.com/Mat
 | Étape | Choix |
 | --- | --- |
 | Variables fixées | modèle, dataset de test, batch 1, nombre de runs, refroidissement |
-| Variables étudiées | machine, architecture (x86 / ARM), accélérateur (CPU ou Hailo), précision (FP32 / INT8), runtime (ONNX Runtime, LiteRT, HailoRT), résolution d'entrée (320 / 640) |
+| Variables étudiées | machine, architecture (x86 / ARM), accélérateur (CPU commun, puis meilleur accélérateur de chaque machine : GPU NVIDIA, Core ML, XNNPACK, Hailo-8L), précision (FP32 / FP16 / INT8), runtime (ONNX Runtime, TensorRT, Core ML, LiteRT, HailoRT), résolution d'entrée (320 / 640), cadence (max, 10, 5 FPS) |
 | Métriques | latence p50/p95/p99 (inférence seule et pipeline complet), FPS soutenus, mémoire max (RSS), temps de chargement, température et throttling, mAP mesurée sur la cible |
-| Énergie | sur les Pi : JT-TC66C en point B (enregistrement de la trace par son logiciel, horodatée pour l'aligner sur les runs), recoupé avec `vcgencmd pmic_read_adc` sur le Pi 5 et `hailortcli` pour la température du Hailo ; puissance idle mesurée 60 s avant, avec accélérateur et caméra branchés ; énergie par inférence |
+| Énergie | sur les Pi : JT-TC66C en point B (enregistrement de la trace par son logiciel, horodatée pour l'aligner sur les runs), recoupé avec `vcgencmd pmic_read_adc` sur le Pi 5 et `hailortcli` pour la température du Hailo ; puissance idle mesurée 60 s avant, Hailo branché et caméra arrêtée, puis 60 s caméra seule ; énergie par inférence |
 | Mesure | warm-up écarté, ≥ 60 s par configuration, timestamps par étape, mêmes images rejouées sur chaque machine |
 | Analyse | 5 répétitions, médiane + IQR, CDF de latence, front de Pareto latence × énergie × précision |
 
@@ -46,7 +46,7 @@ Sur le Dell XPS et le MacBook M5, la puissance n'est pas mesurable avec le TC66C
 
 - Autres accélérateurs du labo : carte NXP avec NPU (TP du 09/12), Coral TPU, Jetson Orin.
 - Core ML sur le MacBook, Apache TVM (cours du 06/01).
-- Classe `feu_orange` séparée de `feu_rouge`, si le robot doit distinguer l'orange.
+- Classe `orange_light` séparée de `red_light`, si le robot doit distinguer l'orange.
 - Classe `passage_pieton`.
 
 ## Exclus
@@ -59,14 +59,14 @@ Sur le Dell XPS et le MacBook M5, la puissance n'est pas mesurable avec le TC66C
 
 | Élément | Contrat |
 | --- | --- |
-| Classes | `stop`, `sens_interdit`, `interdit_gauche`, `interdit_droite`, `feu_rouge` (rouge ou orange), `feu_vert` ; `passage_pieton` en option |
+| Classes | `stop`, `no_entry`, `no_turn_left`, `no_turn_right`, `red_light` (rouge ou orange), `green_light` ; `passage_pieton` en option |
 | Livraison | `model.onnx` + `model_int8.tflite` + `labels.txt` en release GitHub versionnée |
 | Entrée | image RGB 320×320, prétraitement dans un `preprocess.py` partagé |
 | Sortie attendue côté ROS2 | `/traffic/detections` (`vision_msgs/Detection2DArray` : classe, score, boîte) |
 | Budget de latence | p95 ≤ 250 ms capture → détection sur le Pi 4 du robot (calcul à l'étape 1 de BENCHMARK.md) |
 | Données | rosbags fournis par `trafficBot` (simulation et circuit réel) |
 
-Le benchmark doit répondre à la question de `trafficBot` : détection sur le Pi 4 du robot, ou image déportée vers un PC par DDS. Il dit aussi ce que gagnerait un robot équipé d'un Pi 5 + Hailo.
+Le benchmark doit répondre à la question de `trafficBot` : quelle configuration de détection tient le budget d'énergie et de temps du robot avec le meilleur rappel, sur le Pi 4 du robot ou sur un Pi 5 + Hailo. Le Dell XPS et le MacBook M5 servent de références ; le déport de l'image vers un PC n'est pas étudié.
 
 La méthode de détection du chemin (ruban adhésif, feuilles imprimées, bordures + LiDAR) est encore à choisir côté `trafficBot`. Elle change l'apparence du sol dans les images du dataset : la collecte définitive attend ce choix (prévu avant le 02/12/2026).
 
