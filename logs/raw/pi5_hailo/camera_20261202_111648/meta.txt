@@ -1,0 +1,9 @@
+date: 2026-12-02T11:16:48+01:00
+kernel: 6.18.50+rpt-rpi-2712
+governor: performance
+throttled_avant: throttled=0x0
+temp_avant: temp=48.8'C
+wifi: yes:iPhone de Loris
+commande: rpicam-hello -t 60000 --nopreview
+throttled_apres: throttled=0x0
+temp_apres: temp=50.5'C
