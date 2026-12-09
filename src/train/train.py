@@ -235,7 +235,6 @@ def main() -> None:
     imgsz = args.imgsz or cfg.get("imgsz", 320)
 
     data, ds_root = resolve_dataset(repo_path(TRAIN_DIR / cfg["data"]))
-    init = resolve_init_weights(cfg, arch, imgsz, args.weights)
 
     tag = args.tag or ("smoke" if args.smoke else None)
     run_name = f"{arch}_{imgsz}" + (f"_{tag}" if tag else "")
@@ -244,13 +243,18 @@ def main() -> None:
         last = run_dir / "weights" / "last.pt"
         if not last.exists():
             sys.exit(f"nothing to resume: {last} not found")
+        # Ultralytics restores every setting from last.pt but accepts these overrides on resume
+        # (e.g. a smaller batch after running out of GPU memory, or another device).
+        overrides = {k: getattr(args, k) for k in ("batch", "device") if getattr(args, k) is not None}
+        print(f"resume  {last}\nrun     {run_dir}\nargs    " + json.dumps(overrides))
+        if args.dry_run:
+            return
         from ultralytics import YOLO
 
-        print(f"resuming {last}")
         os.chdir(WEIGHTS_DIR if WEIGHTS_DIR.exists() else REPO_ROOT)
         model = YOLO(str(last))
         thermal(model, args)
-        model.train(resume=True)
+        model.train(resume=True, **overrides)
         best = run_dir / "weights" / "best.pt"
         if best.exists() and "test" in data:
             YOLO(str(best)).val(data=str(run_dir / "dataset.yaml"), split="test", imgsz=imgsz,
@@ -259,6 +263,7 @@ def main() -> None:
         return
     if (run_dir / "weights").exists() and not args.exist_ok:
         sys.exit(f"{run_dir} already holds a run: use --tag, or --exist-ok to overwrite it")
+    init = resolve_init_weights(cfg, arch, imgsz, args.weights)  # a fresh run only: resume needs just last.pt
 
     batch_cfg = cfg.get("batch", 16)
     batch = batch_cfg.get(imgsz, batch_cfg.get(str(imgsz), 16)) if isinstance(batch_cfg, dict) else batch_cfg

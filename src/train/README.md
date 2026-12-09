@@ -54,7 +54,8 @@ toutes les 10 itérations selon la température (lue par `nvidia-smi`, pas de dr
 - `--no-thermal` : aucune limite.
 
 Reprendre un run interrompu (Ctrl+C, surchauffe...) : relancer la même commande avec `--resume`, il repart
-de `weights/last.pt`.
+de `weights/last.pt`. Seuls `--batch` et `--device` peuvent changer à la reprise (par exemple un batch plus petit
+après un manque de mémoire GPU) ; `--dry-run` affiche ce qui serait repris sans lancer l'entraînement.
 
 Options utiles : `--weights <.pt>` (autre point de départ, par exemple COCO directement pour l'ablation
 « sans pré-entraînement »), `--epochs`, `--batch`, `--device cpu`, `--tag <suffixe>` (plusieurs runs de même
