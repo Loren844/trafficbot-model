@@ -1,0 +1,4 @@
+# TFLite / LiteRT (Linux x86_64 or macOS: WSL2, Colab, Ubuntu). Ultralytics installs litert-torch and
+# ai-edge-quantizer itself on the first tflite export; this file only adds the runtime used to evaluate and
+# compare the .tflite files.
+ai-edge-litert

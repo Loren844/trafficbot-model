@@ -1,0 +1,6 @@
+# Export (any OS): ONNX FP32 / FP16 / INT8. Install PyTorch first (see src/train/README.md).
+ultralytics>=8.4.200   # needs the 'quantize' export argument, LiteRT and Hailo exporters
+PyYAML
+onnx>=1.12,<2
+onnxruntime            # INT8 static quantization + FP16 conversion + ONNX evaluation
+onnxslim>=0.1.82

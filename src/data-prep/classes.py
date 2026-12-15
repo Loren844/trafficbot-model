@@ -35,5 +35,17 @@ BSTLD_MAP = {
 BSTLD_IGNORE = {"off"}
 
 
+# Gazebo auto-labelled datasets (trafficBot dataset.launch.py). Mapped BY NAME from each folder's data.yaml:
+# their id order differs from ours (2 = interdit_gauche, 3 = interdit_droite there).
+SIM_MAP = {
+    "stop": "stop",
+    "sens_interdit": "no_entry",
+    "interdit_gauche": "no_turn_left",
+    "interdit_droite": "no_turn_right",
+    "feu_rouge": "red_light",
+    "feu_vert": "green_light",
+}
+
+
 def class_id(name: str) -> int:
     return CLASSES.index(name)

@@ -6,14 +6,23 @@ Ultralytics' own predict() pads a .pt model to a rectangle (e.g. 320x256 for a 4
 so the letterbox is done here and the tensor is fed directly to the model.
 
 Run from the repo root:
-    python src/demo/webcam.py                          # 320 weights, camera 0
-    python src/demo/webcam.py --imgsz 640              # 640 variant
+    python src/demo/webcam.py                          # asks which model to use, camera 0
+    python src/demo/webcam.py --list-models            # local runs + Colab runs (Google Drive)
+    python src/demo/webcam.py --model colab            # number, name or unique part of a name
+    python src/demo/webcam.py --imgsz 640              # local 640 run
     python src/demo/webcam.py --weights path/to/best.pt --conf 0.4 --device 0
+    python src/demo/webcam.py --source pi              # Pi camera of the bench Pi, streamed over SSH
+    python src/demo/webcam.py --source picam           # Pi camera, when the script runs on the Pi
+Models are found in runs/train/<stage>/<run>/weights/best.pt (local) and in the Colab runs folder synced by
+Google Drive (default G:\\My Drive\\trafficbot\\runs, or --colab-dir / TRAFFICBOT_COLAB_RUNS), plus any .onnx.
+The input size of each model is read from its run's args.yaml.
 Camera effects (shake, brightness, contrast, saturation, blur, noise...) are set with the sliders of the
 "Camera effects" window, or from the command line: --fx "shake=8,brightness=-40" (see camera_fx.py).
 They are applied to the frame before preprocessing, so the model sees the degraded image.
 Keys: q / Esc quit, s save a screenshot, + / - change the confidence threshold,
-r reset the effects, p print the current effects as an --fx string.
+r reset the effects, p print the current effects as an --fx string,
+m switch to the next model, 1-9 switch to that model of the list, l rescan the model folders
+(new runs, e.g. a Colab run that just synced, appear without restarting).
 """
 
 from __future__ import annotations
@@ -30,9 +39,10 @@ import torch
 from ultralytics import YOLO
 
 import camera_fx
+import models
+import picam
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_RUN = REPO / "runs" / "train" / "pretrain_mtsd"
 
 # BGR colors: red-ish for prohibitions and the red light, blue for turn bans, green for the green light.
 CLASS_COLORS = {
@@ -47,13 +57,23 @@ CLASS_COLORS = {
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--weights", type=Path, default=None,
-                   help="model weights (.pt or .onnx). Default: runs/train/pretrain_mtsd/yolo11n_<imgsz>/weights/best.pt")
-    p.add_argument("--imgsz", type=int, default=320, help="square network input size (default 320, the robot's)")
+    p.add_argument("--model", default=None,
+                   help="model to start with: its number in --list-models, its name, or a unique part of it "
+                        "(e.g. 'colab', 'yolo11n_640'). Without it, a menu asks (or local 320 if not interactive)")
+    p.add_argument("--list-models", action="store_true", help="list the models found and exit")
+    p.add_argument("--colab-dir", type=Path, default=None,
+                   help=f"Colab runs folder synced by Google Drive (default {models.COLAB_RUNS})")
+    p.add_argument("--weights", type=Path, default=None, help="any weights file (.pt or .onnx), instead of --model")
+    p.add_argument("--imgsz", type=int, default=None,
+                   help="force the square input size. Default: the size the model was trained at (320 if unknown). "
+                        "Without --model/--weights, picks the local run trained at this size")
     p.add_argument("--conf", type=float, default=0.25, help="confidence threshold (default 0.25)")
     p.add_argument("--iou", type=float, default=0.45, help="NMS IoU threshold (default 0.45)")
     p.add_argument("--device", default="cpu", help="'cpu' (default, like the robot) or a CUDA index such as 0")
-    p.add_argument("--source", default="0", help="camera index or a video/image file (default 0)")
+    p.add_argument("--source", default="0",
+                   help="camera index, a video/image file, 'pi' (bench Pi camera over SSH, "
+                        f"{picam.DEFAULT_PI}), 'ssh://user@host' (another Pi), or 'picam' (Pi camera, "
+                        "when running on the Pi). Default 0")
     p.add_argument("--width", type=int, default=640, help="requested camera width (default 640)")
     p.add_argument("--height", type=int, default=480, help="requested camera height (default 480)")
     p.add_argument("--fx", default="", help="initial camera effects, e.g. 'shake=8,brightness=-40,noise=10'. "
@@ -81,13 +101,17 @@ def to_tensor(img_bgr: np.ndarray) -> torch.Tensor:
     return torch.from_numpy(rgb).float().div_(255.0).unsqueeze(0)
 
 
-def open_source(src: str) -> cv2.VideoCapture:
+def open_source(src: str, width: int, height: int):
+    if picam.is_pi_source(src):
+        return picam.open_pi_source(src, width, height)
     if src.isdigit():
         idx = int(src)
         # DirectShow opens much faster than MSMF on Windows.
         cap = cv2.VideoCapture(idx, cv2.CAP_DSHOW) if sys.platform == "win32" else cv2.VideoCapture(idx)
     else:
-        cap = cv2.VideoCapture(src)
+        return cv2.VideoCapture(src)
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
     return cap
 
 
@@ -111,35 +135,89 @@ def draw(frame, boxes, names, conf_thr, stats_line):
         cv2.putText(frame, line, (8, y), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 255), 1, cv2.LINE_AA)
 
 
+class Detector:
+    """A loaded model with the input size it runs at."""
+
+    def __init__(self, entry: models.ModelEntry, imgsz: int | None, device: str, iou: float):
+        self.entry = entry
+        self.model = YOLO(str(entry.path), task="detect")
+        ckpt = getattr(self.model, "ckpt", None) or {}
+        trained = ckpt.get("train_args", {}).get("imgsz") or entry.imgsz
+        self.imgsz = imgsz or trained or 320
+        if trained and trained != self.imgsz:
+            print(f"warning: {entry.name} was trained at imgsz {trained}, running at {self.imgsz}", file=sys.stderr)
+        self.names = self.model.names
+        self.kw = dict(imgsz=self.imgsz, iou=iou, device=device, verbose=False)
+        dummy = torch.zeros(1, 3, self.imgsz, self.imgsz)
+        for _ in range(3):  # warm-up so the first frames do not skew the latency numbers
+            self.model.predict(dummy, conf=0.25, **self.kw)
+
+    def __call__(self, x: torch.Tensor, conf: float):
+        return self.model.predict(x, conf=conf, **self.kw)[0]  # includes NMS
+
+
+def pick_start_model(args, entries: list[models.ModelEntry]) -> models.ModelEntry:
+    if args.model:
+        return models.resolve(args.model, entries)
+    if args.imgsz:
+        same = [e for e in entries if e.source == "local" and e.imgsz == args.imgsz]
+        if same:
+            return same[0]
+    if sys.stdin.isatty() and not args.no_show and len(entries) > 1:
+        print("Models found:")
+        models.print_list(entries)
+        cv2.destroyAllWindows()  # the window opened by the OpenCV check would show "not responding" while we wait
+        while True:
+            choice = input(f"Model to use [1-{len(entries)}, Enter = 1]: ").strip() or "1"
+            try:
+                return models.resolve(choice, entries)
+            except ValueError as e:
+                print(e)
+    return entries[0]
+
+
 def main() -> int:
     args = parse_args()
-    weights = args.weights or DEFAULT_RUN / f"yolo11n_{args.imgsz}" / "weights" / "best.pt"
-    if not Path(weights).exists():
-        print(f"weights not found: {weights}", file=sys.stderr)
-        return 1
-    if args.imgsz % 32:
+    if args.imgsz and args.imgsz % 32:
         print("--imgsz must be a multiple of 32", file=sys.stderr)
         return 1
 
-    model = YOLO(str(weights), task="detect")
-    trained = getattr(model, "ckpt", None) and model.ckpt.get("train_args", {}).get("imgsz")
-    if trained and trained != args.imgsz:
-        print(f"warning: weights trained at imgsz {trained}, running at {args.imgsz}", file=sys.stderr)
+    if not args.no_show and not args.list_models:
+        try:
+            cv2.namedWindow("TrafficBot detector")
+        except cv2.error:
+            # Happens when opencv-python-headless (pulled in by albumentations) overwrites opencv-python.
+            print("OpenCV has no window support (opencv-python-headless installed over opencv-python). Fix:\n"
+                  "  python -m pip install --force-reinstall --no-deps opencv-python", file=sys.stderr)
+            return 1
 
-    cap = open_source(args.source)
-    if args.source.isdigit():
-        cap.set(cv2.CAP_PROP_FRAME_WIDTH, args.width)
-        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, args.height)
+    entries = models.discover(args.colab_dir)
+    if args.weights:
+        if not args.weights.exists():
+            print(f"weights not found: {args.weights}", file=sys.stderr)
+            return 1
+        w = args.weights.resolve()
+        entries.insert(0, models.ModelEntry(f"file:{w.name}", w, "file", models._run_imgsz(w.parent.parent),
+                                            w.stat().st_mtime))
+    if args.list_models:
+        colab = args.colab_dir or models.COLAB_RUNS
+        print(f"local: {models.LOCAL_RUNS}\ncolab: {colab}{'' if colab.is_dir() else '  (not found)'}")
+        models.print_list(entries)
+        return 0
+    if not entries:
+        print(f"no model found in {models.LOCAL_RUNS} or {args.colab_dir or models.COLAB_RUNS}", file=sys.stderr)
+        return 1
+    try:
+        entry = entries[0] if args.weights else pick_start_model(args, entries)
+        det = Detector(entry, args.imgsz, args.device, args.iou)
+    except Exception as e:  # unknown name, or a Drive file still syncing
+        print(f"cannot load model: {e}", file=sys.stderr)
+        return 1
+
+    cap = open_source(args.source, args.width, args.height)
     if not cap.isOpened():
         print(f"cannot open source {args.source}", file=sys.stderr)
         return 1
-
-    predict_kw = dict(imgsz=args.imgsz, conf=0.01, iou=args.iou, device=args.device, verbose=False)
-    # Warm-up so the first frames do not skew the latency numbers.
-    dummy = torch.zeros(1, 3, args.imgsz, args.imgsz)
-    for _ in range(3):
-        model.predict(dummy, **predict_kw)
-    names = model.names
 
     try:
         fx_values = camera_fx.parse(args.fx)
@@ -157,7 +235,41 @@ def main() -> int:
     n = 0
     win = "TrafficBot detector"
     shot_dir = REPO / "runs" / "demo"
-    print(f"weights {weights}\nimgsz {args.imgsz}, device {args.device}, conf {conf_thr}. Press q to quit.")
+
+    def announce():
+        print(f"model {det.entry.name}\n  {det.entry.path}\n  imgsz {det.imgsz}, device {args.device}, conf {conf_thr:.2f}")
+
+    def switch(target: models.ModelEntry):
+        nonlocal det
+        if target.path == det.entry.path:
+            return
+        print(f"loading {target.name} ...")
+        try:
+            det = Detector(target, args.imgsz, args.device, args.iou)
+        except Exception as e:
+            print(f"cannot load {target.name}: {e}", file=sys.stderr)
+            return
+        for d in (lat_fx, lat_pre, lat_inf, frame_times):
+            d.clear()
+        announce()
+
+    def pos() -> int:
+        """Index of the current model in the list (matched by file, so a rescan keeps it)."""
+        return next((i for i, e in enumerate(entries) if e.path == det.entry.path), 0)
+
+    def rescan():
+        """Pick up runs added since start (e.g. a Colab run that just synced)."""
+        nonlocal entries
+        fresh = models.discover(args.colab_dir)
+        extra = [e for e in entries if e.source == "file"]
+        if not any(e.path == det.entry.path for e in extra + fresh):
+            extra.append(det.entry)
+        entries = extra + fresh
+        print("Models found:")
+        models.print_list(entries)
+
+    announce()
+    print("Press q to quit, m / 1-9 to switch model, l to rescan the model folders.")
 
     while True:
         ok, frame = cap.read()
@@ -169,10 +281,10 @@ def main() -> int:
         frame = fx(frame, fx_values)
         t0 = time.perf_counter()
         lat_fx.append((t0 - tf) * 1000)
-        img, r, px, py = letterbox(frame, args.imgsz)
+        img, r, px, py = letterbox(frame, det.imgsz)
         x = to_tensor(img)
         t1 = time.perf_counter()
-        res = model.predict(x, **{**predict_kw, "conf": conf_thr})[0]  # includes NMS
+        res = det(x, conf_thr)
         t2 = time.perf_counter()
 
         boxes = res.boxes.data.cpu().numpy() if len(res.boxes) else np.zeros((0, 6))
@@ -186,7 +298,7 @@ def main() -> int:
         fps = (len(frame_times) - 1) / (frame_times[-1] - frame_times[0]) if len(frame_times) > 1 else 0.0
         inf = np.array(lat_inf)
         stats = [
-            f"FPS {fps:5.1f}   input {args.imgsz}x{args.imgsz}   {args.device}   conf {conf_thr:.2f}",
+            f"FPS {fps:5.1f}   input {det.imgsz}x{det.imgsz}   {args.device}   conf {conf_thr:.2f}",
             f"pre {np.mean(lat_pre):4.1f} ms   infer+nms {inf.mean():5.1f} ms (p50 {np.percentile(inf, 50):.1f}, p95 {np.percentile(inf, 95):.1f})",
         ]
         active = camera_fx.describe(fx_values)
@@ -199,7 +311,8 @@ def main() -> int:
                 kept = int((boxes[:, 4] >= conf_thr).sum()) if len(boxes) else 0
                 print(f"frame {n}: {kept} det | {stats[0]} | {stats[1]}")
         else:
-            draw(frame, boxes, names, conf_thr, stats)
+            idx = pos() + 1
+            draw(frame, boxes, det.names, conf_thr, [f"model {idx}/{len(entries)}: {det.entry.name} ({det.entry.path.name})"] + stats)
             cv2.imshow(win, frame)
             key = cv2.waitKey(1) & 0xFF
             if key in (ord("q"), 27) or cv2.getWindowProperty(win, cv2.WND_PROP_VISIBLE) < 1:
@@ -219,11 +332,18 @@ def main() -> int:
                     panel.set(fx_values)
             elif key == ord("p"):
                 print(f'--fx "{camera_fx.describe(fx_values)}"')
+            elif key == ord("m"):
+                switch(entries[(pos() + 1) % len(entries)])
+            elif key == ord("l"):
+                rescan()
+            elif ord("1") <= key <= ord("9") and key - ord("0") <= len(entries):
+                switch(entries[key - ord("1")])
         if args.max_frames and n >= args.max_frames:
             break
 
     cap.release()
-    cv2.destroyAllWindows()
+    if not args.no_show:
+        cv2.destroyAllWindows()
     if lat_inf:
         print(f"{n} frames. last: {stats[1]}")
     return 0

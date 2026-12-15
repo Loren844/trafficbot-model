@@ -1,0 +1,115 @@
+{
+ "release": "v1_yolo11n_320",
+ "arch": "yolo11n",
+ "imgsz": 320,
+ "classes": [
+  "stop",
+  "no_entry",
+  "no_turn_right",
+  "no_turn_left",
+  "red_light",
+  "green_light"
+ ],
+ "source": {
+  "weights": "/mnt/c/Cours/5A/IOT/model/trafficbot-model/runs/train/finetune_gazebo/yolo11n_320_colab_lights/weights/best.pt",
+  "run": "finetune_gazebo/yolo11n_320_colab_lights",
+  "dataset": "gazebo_v2_lights",
+  "dataset_manifest_sha256": "b39dce0d37f7e3f40d41d507f3e770dda1fb3f2898141953ffc57be356fa7102",
+  "train_git_commit": "6af52c72834d72be5e7ee9d2f89a1a4b8c81eb09-dirty"
+ },
+ "calibration": {
+  "source": "data/processed/gazebo_v2_lights/calibration.txt",
+  "images": 200
+ },
+ "files": {
+  "fp16.onnx": {
+   "sha256": "990e8a32da57c61c4202feeeb86190c2adcf085c6002b9a54b529df718f00212",
+   "bytes": 5324967
+  },
+  "fp16.tflite": {
+   "sha256": "fd0cedea415f40baa0d21e67af64d6a3ab8e9644613a5b2d8797e53606bd0f9a",
+   "bytes": 5462878
+  },
+  "fp32.onnx": {
+   "sha256": "8b34ad0802f880b3c407a23e190fbaf0a5542376a2ff15843b3de2b5bb89cfa2",
+   "bytes": 10542312
+  },
+  "fp32.tflite": {
+   "sha256": "e0f3eb4180a0c93d39d29b042331462c11dce7a6dd7bd51a8ef62d8c6275101a",
+   "bytes": 10615674
+  },
+  "int8.hef": {
+   "sha256": "fa3c30f8855866563713fcac443f7d988becab4b0e653abc4b73ce6b21a2e23b",
+   "bytes": 8284612
+  },
+  "int8.onnx": {
+   "sha256": "92344051c8de069feb421330825c7cf04a213fe2e98b2dd7313eab210386caf3",
+   "bytes": 3086034
+  },
+  "int8.tflite": {
+   "sha256": "9a3f4ced127a1b1844e93ee9d813dd3b30a5a4facce1ae5bc6414bba016d09e3",
+   "bytes": 3096597
+  },
+  "model.pt": {
+   "sha256": "cbd914565b0412da381aa164b02518ee0f3f6568537148d6bef3856961137d9e",
+   "bytes": 5472474
+  }
+ },
+ "accuracy": {
+  "dataset": "src/train/datasets/gazebo_v2_lights.yaml",
+  "split": "test",
+  "files": {
+   "fp16.onnx": {
+    "mAP50": 0.9676,
+    "mAP50-95": 0.7851,
+    "precision": 0.9556,
+    "recall": 0.955
+   },
+   "fp32.onnx": {
+    "mAP50": 0.9676,
+    "mAP50-95": 0.786,
+    "precision": 0.9556,
+    "recall": 0.9553
+   },
+   "int8.onnx": {
+    "mAP50": 0.9655,
+    "mAP50-95": 0.7754,
+    "precision": 0.9547,
+    "recall": 0.9559
+   },
+   "model.pt": {
+    "mAP50": 0.9676,
+    "mAP50-95": 0.786,
+    "precision": 0.9556,
+    "recall": 0.9553
+   },
+   "fp16.tflite": {
+    "mAP50": 0.9675,
+    "mAP50-95": 0.7859,
+    "precision": 0.9556,
+    "recall": 0.9549
+   },
+   "fp32.tflite": {
+    "mAP50": 0.9676,
+    "mAP50-95": 0.786,
+    "precision": 0.9556,
+    "recall": 0.9553
+   },
+   "int8.tflite": {
+    "mAP50": 0.9653,
+    "mAP50-95": 0.7403,
+    "precision": 0.9575,
+    "recall": 0.951
+   }
+  }
+ },
+ "latency": {},
+ "exported_utc": "2026-12-09T10:42:43+00:00",
+ "export_git_commit": "90be2ea8978ce90a0a9b2a536739989a5d567c47-dirty",
+ "versions": {
+  "python": "3.10.12",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "ultralytics": "8.4.224",
+  "torch": "2.14.1+cpu"
+ }
+}

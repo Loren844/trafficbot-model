@@ -1,0 +1,31 @@
+# Release export: every format/precision pair of the benchmark.
+# Usage: python src/export/export.py <run or .pt> --version v1 --config src/export/configs/release.yaml
+# A pair that cannot be built on the current machine is skipped with the reason (see src/export/README.md).
+targets:
+  - onnx:fp32
+  - onnx:fp16
+  - onnx:int8
+  - tflite:fp32
+  - tflite:fp16
+  - tflite:int8
+  - hef:int8          # hef is INT8 only; hef:fp32 / hef:fp16 are rejected
+
+# imgsz: 320        # default: the input size the model was trained at
+
+# One calibration set shared by every INT8 variant (onnx, tflite, hef) for a fair comparison.
+# source: a list file (one image path per line, relative to the file's folder) or an image folder.
+calibration:
+  source: data/processed/gazebo_v2_lights/calibration.txt   # 200 train images, disjoint from test
+  max_images: 300
+
+# mAP of model.pt and of every exported file this machine can run (.pt, .onnx; .tflite if a TFLite
+# runtime is installed). Written to models/<release>/metrics.json. Remove the section or pass --no-eval to skip.
+evaluate:
+  data: src/train/datasets/gazebo_v2_lights.yaml
+  split: test
+
+# onnx export options
+opset: null          # null = Ultralytics' best opset for the installed onnx
+simplify: true       # onnxslim
+# hef
+hailo_arch: hailo8l
