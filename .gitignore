@@ -3,6 +3,8 @@
 # A manifest.json can still be added on purpose with `git add -f`.
 data/*
 !data/.gitkeep
+# Small frozen benchmark subsets (own Gazebo renders only, see src/data-prep/make_bench_subset.py)
+!data/bench/
 
 __pycache__/
 *.pyc

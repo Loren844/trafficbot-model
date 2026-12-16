@@ -1,0 +1,11 @@
+# Benchmark subset, see manifest.json. Paths are relative to this file.
+path: .
+val: images
+test: images
+names:
+  0: stop
+  1: no_entry
+  2: no_turn_right
+  3: no_turn_left
+  4: red_light
+  5: green_light
