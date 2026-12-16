@@ -1,7 +1,8 @@
 # bench/bench.py : numpy + OpenCV + le runtime du modèle mesuré
 numpy
 opencv-python-headless
-onnxruntime            # .onnx (sur le Dell avec GPU : onnxruntime-gpu pour --provider cuda / tensorrt)
+onnxruntime            # .onnx (sur le Dell avec GPU : onnxruntime-gpu pour --provider cuda / tensorrt,
+                       #  ou onnxruntime-openvino pour --provider openvino)
 ai-edge-litert         # .tflite (LiteRT, XNNPACK)
 # .hef : HailoRT, installé sur le Pi 5 par `sudo apt install hailo-all` (paquet python hailo_platform)
 

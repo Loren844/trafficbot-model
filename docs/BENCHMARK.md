@@ -98,7 +98,7 @@ Sources : [fiche technique du TurtleBot3, ROBOTIS](https://emanual.robotis.com/d
 | --- | --- | --- | --- | --- |
 | Machine | Architecture | Niveau 1 : référence commune (320) | Niveau 2 : accélération matérielle | Précision (niveau 2) | Résolutions (niveau 2) |
 | --- | --- | --- | --- | --- | --- |
-| Dell XPS (Intel) | x86-64 | ONNX Runtime CPU, FP32 / INT8 | GPU NVIDIA via TensorRT | INT8 | 320, 640 |
+| Dell XPS (Intel) | x86-64 | ONNX Runtime CPU, FP32 / INT8 | GPU NVIDIA via TensorRT ; en option, CPU Intel via OpenVINO (provider ONNX Runtime) | INT8 | 320, 640 |
 | MacBook M5 | ARM64 (Apple Silicon) | ONNX Runtime CPU, FP32 / INT8 | Core ML (GPU + Neural Engine, `MLComputeUnits=ALL`) | FP16 | 320, 640 |
 | Pi 4 (4 Go) | ARM64 (Cortex-A72) | ONNX Runtime CPU, FP32 / INT8 | pas d'accélérateur utilisable : SIMD NEON via TFLite XNNPACK | INT8 | 320, 640 |
 | Pi 5 | ARM64 (Cortex-A76) | ONNX Runtime CPU, FP32 / INT8 | SIMD NEON (dotprod) via TFLite XNNPACK | INT8 | 320, 640 |
@@ -106,7 +106,7 @@ Sources : [fiche technique du TurtleBot3, ROBOTIS](https://emanual.robotis.com/d
 
 - **Deux niveaux de mesure** : le cours demande de tirer parti de l'accélération matérielle de chaque machine. Le niveau 1 (même runtime, ONNX Runtime CPU, même `.onnx`) isole l'effet de la machine ; le niveau 2 (meilleur accélérateur de chaque machine) donne ce que la machine sait faire de mieux, et c'est lui qui sert aux « what if » du rapport. L'écart entre les deux niveaux sur une même machine est le gain de l'accélération.
 - **Résolution** : le niveau 1 ne sert qu'à comparer les machines et l'INT8, il est mesuré en 320 seulement ; la question du 640 (« quelle carte tient le coup ? ») se pose au niveau 2.
-- **Couverture des opérateurs** : pour chaque accélérateur, on relève la part du graphe qui tourne vraiment dessus (repli CPU de Core ML, nœuds non supportés par TensorRT ou le Hailo), et on mesure la mAP sur ses sorties : un accélérateur qui gagne en latence mais perd plus d'1 point de mAP ne passe pas le seuil de qualité.
+- **Couverture des opérateurs** : pour chaque accélérateur, on relève la part du graphe qui tourne vraiment dessus (repli CPU de Core ML, nœuds non supportés par TensorRT, OpenVINO ou le Hailo), et on mesure la mAP sur ses sorties : un accélérateur qui gagne en latence mais perd plus d'1 point de mAP ne passe pas le seuil de qualité.
 - **Comparaison entre machines** (niveau 1) : les quatre CPU (Dell XPS, MacBook M5, Pi 4, Pi 5) tournent avec le même runtime (ONNX Runtime CPU), les mêmes fichiers `.onnx`, la même précision et la même résolution. Seule la machine change. TFLite n'est mesuré que sur les Pi, à machine fixée, comme variable « runtime ». Le Hailo n'a que HailoRT : l'écart avec le Pi 5 CPU mêle accélérateur et runtime, et le rapport le dit. On compare la latence, et le gain INT8 vs FP32 sur chaque architecture (les instructions INT8 diffèrent : VNNI côté Intel, dotprod / i8mm côté ARM).
 - Pour que la comparaison soit honnête, on fixe le nombre de threads, on note le modèle exact de CPU et on branche les deux portables sur secteur.
 

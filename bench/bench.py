@@ -4,7 +4,7 @@
 Un seul point d'entrée pour toutes les machines du protocole (docs/BENCHMARK.md). Le runtime se déduit de
 l'extension du fichier :
 
-  .onnx    ONNX Runtime   (--provider cpu | cuda | tensorrt | coreml)
+  .onnx    ONNX Runtime   (--provider cpu | cuda | tensorrt | coreml | openvino)
   .tflite  LiteRT         (ai-edge-litert, sinon tflite_runtime ; XNNPACK par défaut)
   .hef     HailoRT        (Pi 5 + Hailo-8L, paquet hailo_platform)
 
@@ -36,6 +36,7 @@ Exemples (depuis la racine du dépôt) :
   python bench/bench.py models/v1_yolo11n_320/int8.tflite --machine pi5 --threads 4 --repeat 5
   python bench/bench.py models/v1_yolo11n_320/int8.hef --machine pi5-hailo --duration 60 --fps 5 --runs 0
   python bench/bench.py models/v1_yolo11n_320/fp16.onnx --machine mac --provider coreml
+  python bench/bench.py models/v1_yolo11n_320/int8.onnx --machine dell --provider openvino
 """
 
 from __future__ import annotations
@@ -198,9 +199,10 @@ class OnnxBackend(Backend):
         "cuda": ["CUDAExecutionProvider", "CPUExecutionProvider"],
         "tensorrt": ["TensorrtExecutionProvider", "CUDAExecutionProvider", "CPUExecutionProvider"],
         "coreml": ["CoreMLExecutionProvider", "CPUExecutionProvider"],
+        "openvino": ["OpenVINOExecutionProvider", "CPUExecutionProvider"],  # paquet onnxruntime-openvino
     }
 
-    def __init__(self, path: Path, provider: str, threads: int):
+    def __init__(self, path: Path, provider: str, threads: int, ov_device: str = "CPU"):
         import onnxruntime as ort
 
         opts = ort.SessionOptions()
@@ -211,7 +213,10 @@ class OnnxBackend(Backend):
         if missing:
             sys.exit(f"{missing[0]} absent de cette installation d'ONNX Runtime "
                      f"(disponibles : {', '.join(ort.get_available_providers())})")
-        self.session = ort.InferenceSession(str(path), sess_options=opts, providers=wanted)
+        options = None
+        if provider == "openvino":  # CPU Intel par défaut, GPU = iGPU Intel, NPU sur les Core Ultra
+            options = [{"device_type": ov_device}, {}]
+        self.session = ort.InferenceSession(str(path), sess_options=opts, providers=wanted, provider_options=options)
         inp = self.session.get_inputs()[0]
         self.input_name = inp.name
         self.imgsz = int(inp.shape[2])
@@ -219,6 +224,8 @@ class OnnxBackend(Backend):
         self.fp16_input = "float16" in inp.type
         self.runtime, self.runtime_version = "onnxruntime", ort.__version__
         self.provider = self.session.get_providers()[0]
+        if provider == "openvino":
+            self.provider += f":{ov_device}"
         self.threads = threads or "default"
 
     def to_input(self, rgb):
@@ -353,7 +360,7 @@ class HailoBackend(Backend):
 def load_backend(path: Path, args) -> Backend:
     ext = path.suffix.lower()
     if ext == ".onnx":
-        return OnnxBackend(path, args.provider, args.threads)
+        return OnnxBackend(path, args.provider, args.threads, args.ov_device)
     if ext == ".tflite":
         return TFLiteBackend(path, args.threads, args.delegate)
     if ext == ".hef":
@@ -525,6 +532,8 @@ def parse_args():
     p.add_argument("--fps", type=float, default=0, help="cadence imposée en images/s (0 = débit maximal)")
     p.add_argument("--threads", type=int, default=0, help="threads du runtime CPU (0 = défaut du runtime)")
     p.add_argument("--provider", default="cpu", choices=list(OnnxBackend.PROVIDERS), help="ONNX Runtime seulement")
+    p.add_argument("--ov-device", default="CPU", choices=["CPU", "GPU", "NPU"],
+                   help="périphérique OpenVINO, avec --provider openvino")
     p.add_argument("--delegate", default="xnnpack", choices=["xnnpack", "none"], help="TFLite seulement")
     p.add_argument("--conf", type=float, default=0.25, help="seuil de confiance (comme la démo et compare.py)")
     p.add_argument("--iou", type=float, default=0.7, help="seuil IoU du NMS")
@@ -565,7 +574,7 @@ def main():
         "conf": args.conf, "iou": args.iou, "load_s": round(load_s, 4), "rss_before_model_mb": rss0,
     }
     run_id = (f"{args.machine}_{backend.runtime}-{backend.provider}_{model.parent.name}_{stem}_{backend.imgsz}"
-              f"_{dt.datetime.now():%Y%m%d-%H%M%S}").replace("/", "-")
+              f"_{dt.datetime.now():%Y%m%d-%H%M%S}").replace("/", "-").replace(":", "-")
     out = repo_path(args.out) if not Path(args.out).is_absolute() else Path(args.out)
     (out / "runs").mkdir(parents=True, exist_ok=True)
     print(f"{model.name} ({meta['release']}) sur {args.machine} : {backend.runtime} {backend.runtime_version}, "

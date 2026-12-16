@@ -24,7 +24,8 @@ python bench/bench.py models/v1_yolo11n_320/int8.tflite --machine pi5 --runs 0 -
 | `--repeat` | répétitions indépendantes, une ligne CSV chacune |
 | `--fps` | cadence imposée (0 = max) ; les images en retard de plus d'une période sont comptées |
 | `--threads` | threads du runtime CPU (ONNX Runtime, LiteRT) |
-| `--provider` | ONNX Runtime : `cpu`, `cuda`, `tensorrt`, `coreml` |
+| `--provider` | ONNX Runtime : `cpu`, `cuda`, `tensorrt`, `coreml`, `openvino` (CPU Intel du Dell, paquet `onnxruntime-openvino` à la place d'`onnxruntime`) |
+| `--ov-device` | avec `--provider openvino` : `CPU` (défaut), `GPU` (iGPU Intel), `NPU` |
 | `--delegate` | LiteRT : `xnnpack` (défaut) ou `none` |
 | `--save-dets` | écrit les détections en jsonl, pour calculer la mAP sur la cible |
 
