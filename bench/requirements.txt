@@ -1,3 +1,9 @@
+# bench/bench.py : numpy + OpenCV + le runtime du modèle mesuré
 numpy
-onnxruntime
-ultralytics
+opencv-python-headless
+onnxruntime            # .onnx (sur le Dell avec GPU : onnxruntime-gpu pour --provider cuda / tensorrt,
+                       #  ou onnxruntime-openvino pour --provider openvino)
+ai-edge-litert         # .tflite (LiteRT, XNNPACK)
+# .hef : HailoRT, installé sur le Pi 5 par `sudo apt install hailo-all` (paquet python hailo_platform)
+
+# bench/latency.py (ancien script, inférence seule) : numpy + onnxruntime ; ultralytics n'est plus nécessaire
