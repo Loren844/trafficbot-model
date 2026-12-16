@@ -107,6 +107,27 @@ class TestSerie(unittest.TestCase):
         finally:
             faux.actif = False
 
+    def test_run_en_echec_exclu(self):
+        """Une commande qui échoue est signalée et n'entre pas dans les statistiques."""
+        faux = FauxTC66C(5.08, 0.5)
+        faux.start()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                cas = f"{tmp}/cas.json"
+                open(cas, "w").write('{"machine":"test","repetitions":1,"repos_s":1,"cas":['
+                                     '{"nom":"idle","commande":["sleep","2"]},'
+                                     '{"nom":"panne","commande":["python3","-c","raise SystemExit(3)"]}]}')
+                r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "mesurer.py"),
+                                    "--cas", cas, "--port", faux.chemin, "--hz", "8", "--sortie", f"{tmp}/sortie"],
+                                   capture_output=True, text=True, timeout=120)
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn("ATTENTION", r.stdout)
+                resume = open(f"{tmp}/sortie/resume_cas.csv").read()
+                self.assertIn("idle", resume)
+                self.assertNotIn("panne", resume)
+        finally:
+            faux.actif = False
+
 
 if __name__ == "__main__":
     unittest.main()

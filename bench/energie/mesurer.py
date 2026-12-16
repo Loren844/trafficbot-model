@@ -6,15 +6,16 @@ wattmètre et des runs viennent alors de la même horloge, sans marqueur de sync
 
 Pour chaque cas du fichier JSON (idle, caméra, CPU, Hailo, pipeline...), répété N fois en alternance,
 le script enregistre :
-  - la puissance du TC66C (tension, courant, puissance, plusieurs fois par seconde) ;
+  - la puissance du TC66C (tension, courant, puissance, 1 fois par seconde) ;
   - la température, la fréquence ARM, le throttling, le ventilateur et le PMIC (Pi 5) à 1 Hz ;
   - la sortie de la commande, d'où il tire le nombre d'images et les FPS (rpicam, hailortcli).
 Il calcule ensuite, par run puis par cas : puissance moyenne et médiane, énergie, surcoût par rapport
 à l'idle, énergie par image, médiane et écart interquartile sur les répétitions.
+Un run dont la commande échoue est signalé, marqué valide=0 et exclu de ces statistiques.
 
 Usage :
   mesurer.py --cas cas/pi5.json                         (port série détecté tout seul)
-  mesurer.py --cas cas/pi4.json --repetitions 5 --hz 4
+  mesurer.py --cas cas/pi4.json --repetitions 5
   mesurer.py --cas cas/pi4.json --port /dev/ttyACM0 --sortie ~/bench/campagne_pi4
 
 Format du fichier de cas :
@@ -211,6 +212,9 @@ def main():
                         f.write(f"\nERREUR : {e}\n")
                         code = -1
                 t1 = time.time()
+                if code != 0:
+                    print(f"  ATTENTION : la commande a échoué (code {code}), run exclu des résultats. "
+                          f"Voir {dossier}/sortie_commande.txt", flush=True)
                 time.sleep(1)
                 jr.arret.set()
                 jr.join(timeout=5)
@@ -237,12 +241,13 @@ def main():
         r["pmoy"] = st.mean(p) if p else None
         r["dur"] = dur
         r["sys"] = lire_systeme(r["dossier"])
-    idle = [r["pmoy"] for r in runs if r["nom"] == "idle" and r["pmoy"] is not None]
+    idle = [r["pmoy"] for r in runs if r["nom"] == "idle" and r["code"] == 0 and r["pmoy"] is not None]
     p_idle = st.mean(idle) if idle else None
     for r in runs:
         p = [m[3] for m in r["fen"]]
         i = [m[2] for m in r["fen"]]
-        r["surcout"] = r["pmoy"] - p_idle if (p_idle is not None and r["pmoy"] is not None) else ""
+        r["surcout"] = (r["pmoy"] - p_idle if (r["code"] == 0 and p_idle is not None and r["pmoy"] is not None)
+                        else "")
         r["emj"] = (r["surcout"] * r["dur"] / r["images"] * 1000
                     if r["surcout"] != "" and r["images"] not in ("", 0) else "")
         lignes.append([os.path.basename(r["dossier"]), r["nom"], r["rep"], f"{r['t0']:.3f}", arrondi(r["dur"], 1),
@@ -251,14 +256,15 @@ def main():
                        arrondi(st.median(p)) if p else "", arrondi(max(i), 4) if i else "",
                        arrondi(st.mean(p) * r["dur"], 1) if p else "", r["images"], r["perdues"],
                        arrondi(r["fps"], 2), arrondi(r["surcout"]), arrondi(r["emj"], 2), r["sys"]["tmax"],
-                       r["sys"]["fmin"], r["sys"]["fmax"], r["sys"]["thr"], r["code"]])
-        par_cas.setdefault(r["nom"], []).append(r)
+                       r["sys"]["fmin"], r["sys"]["fmax"], r["sys"]["thr"], r["code"], int(r["code"] == 0)])
+        if r["code"] == 0:
+            par_cas.setdefault(r["nom"], []).append(r)
     with open(os.path.join(sortie, "resume_runs.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["run", "cas", "repetition", "t_debut_epoch", "duree_s", "n_echantillons", "P_moy_W",
                     "P_ecart_type_W", "P_min_W", "P_max_W", "P_mediane_W", "I_max_A", "energie_J", "images",
                     "images_perdues", "fps", "surcout_vs_idle_W", "energie_par_image_mJ", "temp_max_C",
-                    "arm_Hz_min", "arm_Hz_max", "lignes_throttled", "code_retour"])
+                    "arm_Hz_min", "arm_Hz_max", "lignes_throttled", "code_retour", "valide"])
         w.writerows(lignes)
 
     with open(os.path.join(sortie, "echantillons.csv"), "w", newline="") as f:
@@ -302,8 +308,13 @@ def main():
     for l in resume:
         print(f"{l[0]:<20}{l[1]:>4}{l[2]!s:>11}{l[3]!s:>8}{l[4]!s:>8}{l[7]!s:>9}{l[8]!s:>10}{l[9]!s:>8}{l[10]!s:>7}")
     if p_idle is None:
-        print("(aucun cas « idle » : pas de surcoût ni d'énergie par image)")
+        print("(aucun cas « idle » valide : pas de surcoût ni d'énergie par image)")
+    echecs = [os.path.basename(r["dossier"]) for r in runs if r["code"] != 0]
+    if echecs:
+        print(f"ATTENTION : {len(echecs)} run(s) en échec, exclus du tableau : {', '.join(echecs)}")
     tc.fermer()
+    if echecs:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

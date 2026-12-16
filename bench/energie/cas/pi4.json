@@ -4,7 +4,7 @@
   "repos_s": 60,
   "cas": [
     {"nom": "idle", "commande": ["sleep", "120"]},
-    {"nom": "camera", "commande": ["rpicam-hello", "-t", "60000", "--nopreview"]},
+    {"nom": "camera", "commande": ["rpicam-hello", "-t", "60000", "--nopreview", "--verbose", "2"]},
     {"nom": "cpu4", "commande": ["python3", "{dir}/burn.py", "60", "4"]}
   ]
 }
