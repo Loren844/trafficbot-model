@@ -1,0 +1,4 @@
+cas,repetitions,P_mediane_W,P_Q1_W,P_Q3_W,P_min_W,P_max_W,surcout_mediane_W,energie_par_image_mJ,fps_median,temp_max_C
+idle,3,2.578,2.563,2.583,2.548,2.589,0.007,,,56.4
+camera,3,2.935,2.912,2.936,2.888,2.936,0.364,,,52.5
+cpu4,3,5.984,5.974,6.007,5.964,6.03,3.412,,,74.0

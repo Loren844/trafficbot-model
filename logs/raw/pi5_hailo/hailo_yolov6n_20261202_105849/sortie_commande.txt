@@ -1,0 +1,71 @@
+Running streaming inference (/usr/share/hailo-models/yolov6n_h8l.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network yolov6n/yolov6n: 1% | 353 | FPS: 352.95 | ETA: 00:00:59
+[F[2KNetwork yolov6n/yolov6n: 3% | 709 | FPS: 354.28 | ETA: 00:00:58
+[F[2KNetwork yolov6n/yolov6n: 5% | 1065 | FPS: 354.73 | ETA: 00:00:57
+[F[2KNetwork yolov6n/yolov6n: 6% | 1421 | FPS: 354.95 | ETA: 00:00:56
+[F[2KNetwork yolov6n/yolov6n: 8% | 1777 | FPS: 355.11 | ETA: 00:00:55
+[F[2KNetwork yolov6n/yolov6n: 10% | 2133 | FPS: 355.19 | ETA: 00:00:54
+[F[2KNetwork yolov6n/yolov6n: 11% | 2489 | FPS: 355.25 | ETA: 00:00:53
+[F[2KNetwork yolov6n/yolov6n: 13% | 2845 | FPS: 355.30 | ETA: 00:00:52
+[F[2KNetwork yolov6n/yolov6n: 15% | 3201 | FPS: 355.35 | ETA: 00:00:51
+[F[2KNetwork yolov6n/yolov6n: 16% | 3557 | FPS: 355.37 | ETA: 00:00:50
+[F[2KNetwork yolov6n/yolov6n: 18% | 3913 | FPS: 355.39 | ETA: 00:00:49
+[F[2KNetwork yolov6n/yolov6n: 20% | 4269 | FPS: 355.41 | ETA: 00:00:48
+[F[2KNetwork yolov6n/yolov6n: 21% | 4625 | FPS: 355.44 | ETA: 00:00:47
+[F[2KNetwork yolov6n/yolov6n: 23% | 4981 | FPS: 355.45 | ETA: 00:00:46
+[F[2KNetwork yolov6n/yolov6n: 25% | 5337 | FPS: 355.46 | ETA: 00:00:45
+[F[2KNetwork yolov6n/yolov6n: 26% | 5693 | FPS: 355.47 | ETA: 00:00:44
+[F[2KNetwork yolov6n/yolov6n: 28% | 6049 | FPS: 355.49 | ETA: 00:00:43
+[F[2KNetwork yolov6n/yolov6n: 30% | 6405 | FPS: 355.49 | ETA: 00:00:42
+[F[2KNetwork yolov6n/yolov6n: 31% | 6761 | FPS: 355.50 | ETA: 00:00:41
+[F[2KNetwork yolov6n/yolov6n: 33% | 7117 | FPS: 355.51 | ETA: 00:00:40
+[F[2KNetwork yolov6n/yolov6n: 35% | 7473 | FPS: 355.52 | ETA: 00:00:39
+[F[2KNetwork yolov6n/yolov6n: 36% | 7829 | FPS: 355.52 | ETA: 00:00:38
+[F[2KNetwork yolov6n/yolov6n: 38% | 8185 | FPS: 355.53 | ETA: 00:00:37
+[F[2KNetwork yolov6n/yolov6n: 40% | 8541 | FPS: 355.53 | ETA: 00:00:36
+[F[2KNetwork yolov6n/yolov6n: 41% | 8897 | FPS: 355.54 | ETA: 00:00:35
+[F[2KNetwork yolov6n/yolov6n: 43% | 9253 | FPS: 355.54 | ETA: 00:00:34
+[F[2KNetwork yolov6n/yolov6n: 45% | 9609 | FPS: 355.54 | ETA: 00:00:33
+[F[2KNetwork yolov6n/yolov6n: 46% | 9965 | FPS: 355.55 | ETA: 00:00:32
+[F[2KNetwork yolov6n/yolov6n: 48% | 10321 | FPS: 355.55 | ETA: 00:00:31
+[F[2KNetwork yolov6n/yolov6n: 50% | 10677 | FPS: 355.55 | ETA: 00:00:30
+[F[2KNetwork yolov6n/yolov6n: 51% | 11033 | FPS: 355.56 | ETA: 00:00:29
+[F[2KNetwork yolov6n/yolov6n: 53% | 11389 | FPS: 355.56 | ETA: 00:00:28
+[F[2KNetwork yolov6n/yolov6n: 55% | 11744 | FPS: 355.53 | ETA: 00:00:27
+[F[2KNetwork yolov6n/yolov6n: 56% | 12100 | FPS: 355.54 | ETA: 00:00:26
+[F[2KNetwork yolov6n/yolov6n: 58% | 12456 | FPS: 355.54 | ETA: 00:00:25
+[F[2KNetwork yolov6n/yolov6n: 60% | 12812 | FPS: 355.54 | ETA: 00:00:24
+[F[2KNetwork yolov6n/yolov6n: 61% | 13168 | FPS: 355.54 | ETA: 00:00:23
+[F[2KNetwork yolov6n/yolov6n: 63% | 13524 | FPS: 355.55 | ETA: 00:00:22
+[F[2KNetwork yolov6n/yolov6n: 65% | 13880 | FPS: 355.55 | ETA: 00:00:21
+[F[2KNetwork yolov6n/yolov6n: 66% | 14236 | FPS: 355.55 | ETA: 00:00:20
+[F[2KNetwork yolov6n/yolov6n: 68% | 14592 | FPS: 355.55 | ETA: 00:00:19
+[F[2KNetwork yolov6n/yolov6n: 70% | 14948 | FPS: 355.56 | ETA: 00:00:18
+[F[2KNetwork yolov6n/yolov6n: 71% | 15304 | FPS: 355.56 | ETA: 00:00:17
+[F[2KNetwork yolov6n/yolov6n: 73% | 15660 | FPS: 355.56 | ETA: 00:00:16
+[F[2KNetwork yolov6n/yolov6n: 75% | 16016 | FPS: 355.56 | ETA: 00:00:15
+[F[2KNetwork yolov6n/yolov6n: 76% | 16372 | FPS: 355.56 | ETA: 00:00:14
+[F[2KNetwork yolov6n/yolov6n: 78% | 16728 | FPS: 355.56 | ETA: 00:00:13
+[F[2KNetwork yolov6n/yolov6n: 80% | 17084 | FPS: 355.57 | ETA: 00:00:12
+[F[2KNetwork yolov6n/yolov6n: 81% | 17440 | FPS: 355.57 | ETA: 00:00:11
+[F[2KNetwork yolov6n/yolov6n: 83% | 17796 | FPS: 355.57 | ETA: 00:00:10
+[F[2KNetwork yolov6n/yolov6n: 85% | 18152 | FPS: 355.57 | ETA: 00:00:09
+[F[2KNetwork yolov6n/yolov6n: 86% | 18508 | FPS: 355.57 | ETA: 00:00:08
+[F[2KNetwork yolov6n/yolov6n: 88% | 18864 | FPS: 355.57 | ETA: 00:00:07
+[F[2KNetwork yolov6n/yolov6n: 90% | 19220 | FPS: 355.58 | ETA: 00:00:06
+[F[2KNetwork yolov6n/yolov6n: 91% | 19576 | FPS: 355.58 | ETA: 00:00:05
+[F[2KNetwork yolov6n/yolov6n: 93% | 19932 | FPS: 355.58 | ETA: 00:00:04
+[F[2KNetwork yolov6n/yolov6n: 95% | 20288 | FPS: 355.58 | ETA: 00:00:03
+[F[2KNetwork yolov6n/yolov6n: 96% | 20644 | FPS: 355.58 | ETA: 00:00:02
+[F[2KNetwork yolov6n/yolov6n: 98% | 21000 | FPS: 355.58 | ETA: 00:00:01
+[F[2KNetwork yolov6n/yolov6n: 100% | 21335 | FPS: 355.55 | ETA: 00:00:00
+[2K> Inference result:
+ Network group: yolov6n
+    Frames count: 21335
+    FPS: 355.55
+    Send Rate: 3495.19 Mbit/s
+    Recv Rate: 2050.24 Mbit/s
+

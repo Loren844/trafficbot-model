@@ -1,0 +1,5259 @@
+[0:49:34.115489831] [19430]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:49:34.123649671] [19436]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:49:34.133139805] [19436]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/ov5647.json
+[0:49:34.140181928] [19436]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36' for pipeline handler rpi/pisp
+[0:49:34.140219761] [19436]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 to CFE device /dev/media0 and ISP device /dev/media1 using PiSP variant BCM2712_C0
+Options:
+    verbose: 2
+    info_text:
+    timeout: 60000ms
+    width: 0
+    height: 0
+    output: 
+    post_process_file: /usr/share/rpi-camera-assets/hailo_yolov8_inference.json
+    post_process_libs: 
+    preview: none
+    qt-preview: 0
+    transform: identity
+    roi: all
+    metering: centre
+    exposure: normal
+    ev: 0
+    awb: auto
+    flush: false
+    wrap: 0
+    brightness: 0
+    contrast: 1
+    saturation: 1
+    sharpness: 1
+    framerate: 30
+    denoise: auto
+    viewfinder-width: 0
+    viewfinder-height: 0
+    tuning-file: (libcamera)
+    lores-width: 0
+    lores-height: 0
+    lores-par: 0
+    autofocus-range: normal
+    autofocus-speed: normal
+    autofocus-window: all
+    hdr: off
+    mode: unspecified
+    viewfinder-mode: unspecified
+    metadata: 
+    metadata-format: json
+Running without preview window
+Opening camera...
+Acquired camera /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36
+Postprocessing requested lores: 640x640 BGR888
+Reading post processing stage "hailo_yolo_inference"
+Reading post processing stage "object_detect_draw_cv"
+Configuring viewfinder...
+Viewfinder size chosen is 1296x972
+Mode selection for 1296:972:12:P
+    SGBRG10_CSI2P,640x480/0 - Score: 3296
+    SGBRG10_CSI2P,1296x972/0 - Score: 1000
+    SGBRG10_CSI2P,1920x1080/0 - Score: 1349.67
+    SGBRG10_CSI2P,2592x1944/0 - Score: 1567
+Stream configuration adjusted
+[0:49:34.194913372] [19430]  INFO Camera camera.cpp:1216 configuring streams: (0) 1296x972-YUV420/sYCC (1) 640x640-BGR888/sRGB (2) 1296x972-GBRG_PISP_COMP1/RAW
+[0:49:34.194999744] [19436]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 - Selected sensor format: 1296x972-SGBRG10_1X10/RAW - Selected CFE format: 1296x972-PC1g/RAW
+Camera streams configured
+Available controls:
+    AeExposureMode : [0..3]
+    Contrast : [0.000000..32.000000]
+    AeConstraintMode : [0..3]
+    ExposureTimeMode : [0..1]
+    HdrMode : [0..4]
+    AeMeteringMode : [0..3]
+    AeFlickerPeriod : [100..1000000]
+    AnalogueGainMode : [0..1]
+    AnalogueGain : [1.000000..63.937500]
+    ColourCorrectionMatrix : [0.000000..8.000000]
+    Brightness : [-1.000000..1.000000]
+    NoiseReductionMode : [0..4]
+    ExposureTime : [86..3066985]
+    AeFlickerMode : [0..1]
+    AwbEnable : [false..true]
+    ColourGains : [0.000000..32.000000]
+    AwbMode : [0..7]
+    ColourTemperature : [100..100000]
+    ScalerCrops : [(16, 6)/2592x1944..(340, 6)/1944x1944]
+    SyncMode : [0..2]
+    StatsOutputEnable : [false..true]
+    Saturation : [0.000000..32.000000]
+    FrameDurationLimits : [21581..3067365]
+    ScalerCrop : [(16, 6)/164x124..(16, 6)/2592x1944]
+    Sharpness : [0.000000..16.000000]
+    ExposureValue : [-8.000000..8.000000]
+    SyncFrames : [100..100000]
+    AeEnable : [false..true]
+    CnnEnableInputTensor : [false..true]
+Buffers allocated and mapped
+Hailo device: HAILO8L
+Viewfinder setup complete
+Requests created
+Using crop (main) (16, 6)/2592x1944
+Using crop (lores) (16, 6)/2592x1944
+Camera started!
+------
+------
+Viewfinder frame 0
+------
+------
+Viewfinder frame 1
+------
+------
+Viewfinder frame 2
+------
+------
+Viewfinder frame 3
+------
+------
+Viewfinder frame 4
+------
+------
+Viewfinder frame 5
+------
+------
+Viewfinder frame 6
+------
+------
+Viewfinder frame 7
+------
+------
+Viewfinder frame 8
+------
+------
+Viewfinder frame 9
+------
+------
+Viewfinder frame 10
+------
+------
+Viewfinder frame 11
+------
+------
+Viewfinder frame 12
+------
+------
+Viewfinder frame 13
+------
+------
+Viewfinder frame 14
+------
+------
+Viewfinder frame 15
+------
+------
+Viewfinder frame 16
+------
+------
+Viewfinder frame 17
+------
+------
+Viewfinder frame 18
+------
+------
+Viewfinder frame 19
+------
+------
+Viewfinder frame 20
+------
+------
+Viewfinder frame 21
+------
+------
+Viewfinder frame 22
+------
+------
+Viewfinder frame 23
+------
+------
+Viewfinder frame 24
+------
+------
+Viewfinder frame 25
+------
+------
+Viewfinder frame 26
+------
+------
+Viewfinder frame 27
+------
+------
+Viewfinder frame 28
+------
+------
+Viewfinder frame 29
+------
+------
+Viewfinder frame 30
+------
+------
+Viewfinder frame 31
+------
+------
+Viewfinder frame 32
+------
+------
+Viewfinder frame 33
+------
+------
+Viewfinder frame 34
+------
+------
+Viewfinder frame 35
+------
+------
+Viewfinder frame 36
+------
+------
+Viewfinder frame 37
+------
+------
+Viewfinder frame 38
+------
+------
+Viewfinder frame 39
+------
+------
+Viewfinder frame 40
+------
+------
+Viewfinder frame 41
+------
+------
+Viewfinder frame 42
+------
+------
+Viewfinder frame 43
+------
+------
+Viewfinder frame 44
+------
+------
+Viewfinder frame 45
+------
+------
+Viewfinder frame 46
+------
+------
+Viewfinder frame 47
+------
+------
+Viewfinder frame 48
+------
+------
+Viewfinder frame 49
+------
+------
+Viewfinder frame 50
+------
+------
+Viewfinder frame 51
+------
+------
+Viewfinder frame 52
+------
+------
+Viewfinder frame 53
+------
+------
+Viewfinder frame 54
+------
+------
+Viewfinder frame 55
+------
+------
+Viewfinder frame 56
+------
+------
+Viewfinder frame 57
+------
+------
+Viewfinder frame 58
+------
+------
+Viewfinder frame 59
+------
+------
+Viewfinder frame 60
+------
+------
+Viewfinder frame 61
+------
+------
+Viewfinder frame 62
+------
+------
+Viewfinder frame 63
+------
+------
+Viewfinder frame 64
+------
+------
+Viewfinder frame 65
+------
+------
+Viewfinder frame 66
+------
+------
+Viewfinder frame 67
+------
+------
+Viewfinder frame 68
+------
+------
+Viewfinder frame 69
+------
+------
+Viewfinder frame 70
+------
+------
+Viewfinder frame 71
+------
+------
+Viewfinder frame 72
+------
+------
+Viewfinder frame 73
+------
+------
+Viewfinder frame 74
+------
+------
+Viewfinder frame 75
+------
+------
+Viewfinder frame 76
+------
+------
+Viewfinder frame 77
+------
+------
+Viewfinder frame 78
+------
+------
+Viewfinder frame 79
+------
+------
+Viewfinder frame 80
+------
+------
+Viewfinder frame 81
+------
+------
+Viewfinder frame 82
+------
+------
+Viewfinder frame 83
+------
+------
+Viewfinder frame 84
+------
+------
+Viewfinder frame 85
+------
+------
+Viewfinder frame 86
+------
+------
+Viewfinder frame 87
+------
+------
+Viewfinder frame 88
+------
+------
+Viewfinder frame 89
+------
+------
+Viewfinder frame 90
+------
+------
+Viewfinder frame 91
+------
+------
+Viewfinder frame 92
+------
+------
+Viewfinder frame 93
+------
+------
+Viewfinder frame 94
+------
+------
+Viewfinder frame 95
+------
+------
+Viewfinder frame 96
+------
+------
+Viewfinder frame 97
+------
+------
+Viewfinder frame 98
+------
+------
+Viewfinder frame 99
+------
+------
+Viewfinder frame 100
+------
+------
+Viewfinder frame 101
+------
+------
+Viewfinder frame 102
+------
+------
+Viewfinder frame 103
+------
+------
+Viewfinder frame 104
+------
+------
+Viewfinder frame 105
+------
+------
+Viewfinder frame 106
+------
+------
+Viewfinder frame 107
+------
+------
+Viewfinder frame 108
+------
+------
+Viewfinder frame 109
+------
+------
+Viewfinder frame 110
+------
+------
+Viewfinder frame 111
+------
+------
+Viewfinder frame 112
+------
+------
+Viewfinder frame 113
+------
+------
+Viewfinder frame 114
+------
+------
+Viewfinder frame 115
+------
+------
+Viewfinder frame 116
+------
+------
+Viewfinder frame 117
+------
+------
+Viewfinder frame 118
+------
+------
+Viewfinder frame 119
+------
+------
+Viewfinder frame 120
+------
+------
+Viewfinder frame 121
+------
+------
+Viewfinder frame 122
+------
+------
+Viewfinder frame 123
+------
+------
+Viewfinder frame 124
+------
+------
+Viewfinder frame 125
+------
+------
+Viewfinder frame 126
+------
+------
+Viewfinder frame 127
+------
+------
+Viewfinder frame 128
+------
+------
+Viewfinder frame 129
+------
+------
+Viewfinder frame 130
+------
+------
+Viewfinder frame 131
+------
+------
+Viewfinder frame 132
+------
+------
+Viewfinder frame 133
+------
+------
+Viewfinder frame 134
+------
+------
+Viewfinder frame 135
+------
+------
+Viewfinder frame 136
+------
+------
+Viewfinder frame 137
+------
+------
+Viewfinder frame 138
+------
+------
+Viewfinder frame 139
+------
+------
+Viewfinder frame 140
+------
+------
+Viewfinder frame 141
+------
+------
+Viewfinder frame 142
+------
+------
+Viewfinder frame 143
+------
+------
+Viewfinder frame 144
+------
+------
+Viewfinder frame 145
+------
+------
+Viewfinder frame 146
+------
+------
+Viewfinder frame 147
+------
+------
+Viewfinder frame 148
+------
+------
+Viewfinder frame 149
+------
+------
+Viewfinder frame 150
+------
+------
+Viewfinder frame 151
+------
+------
+Viewfinder frame 152
+------
+------
+Viewfinder frame 153
+------
+------
+Viewfinder frame 154
+------
+------
+Viewfinder frame 155
+------
+------
+Viewfinder frame 156
+------
+------
+Viewfinder frame 157
+------
+------
+Viewfinder frame 158
+------
+------
+Viewfinder frame 159
+------
+------
+Viewfinder frame 160
+------
+------
+Viewfinder frame 161
+------
+------
+Viewfinder frame 162
+------
+------
+Viewfinder frame 163
+------
+------
+Viewfinder frame 164
+------
+------
+Viewfinder frame 165
+------
+------
+Viewfinder frame 166
+------
+------
+Viewfinder frame 167
+------
+------
+Viewfinder frame 168
+------
+------
+Viewfinder frame 169
+------
+------
+Viewfinder frame 170
+------
+------
+Viewfinder frame 171
+------
+------
+Viewfinder frame 172
+------
+------
+Viewfinder frame 173
+------
+------
+Viewfinder frame 174
+------
+------
+Viewfinder frame 175
+------
+------
+Viewfinder frame 176
+------
+------
+Viewfinder frame 177
+------
+------
+Viewfinder frame 178
+------
+------
+Viewfinder frame 179
+------
+------
+Viewfinder frame 180
+------
+------
+Viewfinder frame 181
+------
+------
+Viewfinder frame 182
+------
+------
+Viewfinder frame 183
+------
+------
+Viewfinder frame 184
+------
+------
+Viewfinder frame 185
+------
+------
+Viewfinder frame 186
+------
+------
+Viewfinder frame 187
+------
+------
+Viewfinder frame 188
+------
+------
+Viewfinder frame 189
+------
+------
+Viewfinder frame 190
+------
+------
+Viewfinder frame 191
+------
+------
+Viewfinder frame 192
+------
+------
+Viewfinder frame 193
+------
+------
+Viewfinder frame 194
+------
+------
+Viewfinder frame 195
+------
+------
+Viewfinder frame 196
+------
+------
+Viewfinder frame 197
+------
+------
+Viewfinder frame 198
+------
+------
+Viewfinder frame 199
+------
+------
+Viewfinder frame 200
+------
+------
+Viewfinder frame 201
+------
+------
+Viewfinder frame 202
+------
+------
+Viewfinder frame 203
+------
+------
+Viewfinder frame 204
+------
+------
+Viewfinder frame 205
+------
+------
+Viewfinder frame 206
+------
+------
+Viewfinder frame 207
+------
+------
+Viewfinder frame 208
+------
+------
+Viewfinder frame 209
+------
+------
+Viewfinder frame 210
+------
+------
+Viewfinder frame 211
+------
+------
+Viewfinder frame 212
+------
+------
+Viewfinder frame 213
+------
+------
+Viewfinder frame 214
+------
+------
+Viewfinder frame 215
+------
+------
+Viewfinder frame 216
+------
+------
+Viewfinder frame 217
+------
+------
+Viewfinder frame 218
+------
+------
+Viewfinder frame 219
+------
+------
+Viewfinder frame 220
+------
+------
+Viewfinder frame 221
+------
+------
+Viewfinder frame 222
+------
+------
+Viewfinder frame 223
+------
+------
+Viewfinder frame 224
+------
+------
+Viewfinder frame 225
+------
+------
+Viewfinder frame 226
+------
+------
+Viewfinder frame 227
+------
+------
+Viewfinder frame 228
+------
+------
+Viewfinder frame 229
+------
+------
+Viewfinder frame 230
+------
+------
+Viewfinder frame 231
+------
+------
+Viewfinder frame 232
+------
+------
+Viewfinder frame 233
+------
+------
+Viewfinder frame 234
+------
+------
+Viewfinder frame 235
+------
+------
+Viewfinder frame 236
+------
+------
+Viewfinder frame 237
+------
+------
+Viewfinder frame 238
+------
+------
+Viewfinder frame 239
+------
+------
+Viewfinder frame 240
+------
+------
+Viewfinder frame 241
+------
+------
+Viewfinder frame 242
+------
+------
+Viewfinder frame 243
+------
+------
+Viewfinder frame 244
+------
+------
+Viewfinder frame 245
+------
+------
+Viewfinder frame 246
+------
+------
+Viewfinder frame 247
+------
+------
+Viewfinder frame 248
+------
+------
+Viewfinder frame 249
+------
+------
+Viewfinder frame 250
+------
+------
+Viewfinder frame 251
+------
+------
+Viewfinder frame 252
+------
+------
+Viewfinder frame 253
+------
+------
+Viewfinder frame 254
+------
+------
+Viewfinder frame 255
+------
+------
+Viewfinder frame 256
+------
+------
+Viewfinder frame 257
+------
+------
+Viewfinder frame 258
+------
+------
+Viewfinder frame 259
+------
+------
+Viewfinder frame 260
+------
+------
+Viewfinder frame 261
+------
+------
+Viewfinder frame 262
+------
+------
+Viewfinder frame 263
+------
+------
+Viewfinder frame 264
+------
+------
+Viewfinder frame 265
+------
+------
+Viewfinder frame 266
+------
+------
+Viewfinder frame 267
+------
+------
+Viewfinder frame 268
+------
+------
+Viewfinder frame 269
+------
+------
+Viewfinder frame 270
+------
+------
+Viewfinder frame 271
+------
+------
+Viewfinder frame 272
+------
+------
+Viewfinder frame 273
+------
+------
+Viewfinder frame 274
+------
+------
+Viewfinder frame 275
+------
+------
+Viewfinder frame 276
+------
+------
+Viewfinder frame 277
+------
+------
+Viewfinder frame 278
+------
+------
+Viewfinder frame 279
+------
+------
+Viewfinder frame 280
+------
+------
+Viewfinder frame 281
+------
+------
+Viewfinder frame 282
+------
+------
+Viewfinder frame 283
+------
+------
+Viewfinder frame 284
+------
+------
+Viewfinder frame 285
+------
+------
+Viewfinder frame 286
+------
+------
+Viewfinder frame 287
+------
+------
+Viewfinder frame 288
+------
+------
+Viewfinder frame 289
+------
+------
+Viewfinder frame 290
+------
+------
+Viewfinder frame 291
+------
+------
+Viewfinder frame 292
+------
+------
+Viewfinder frame 293
+------
+------
+Viewfinder frame 294
+------
+------
+Viewfinder frame 295
+------
+------
+Viewfinder frame 296
+------
+------
+Viewfinder frame 297
+------
+------
+Viewfinder frame 298
+------
+------
+Viewfinder frame 299
+------
+------
+Viewfinder frame 300
+------
+------
+Viewfinder frame 301
+------
+------
+Viewfinder frame 302
+------
+------
+Viewfinder frame 303
+------
+------
+Viewfinder frame 304
+------
+------
+Viewfinder frame 305
+------
+------
+Viewfinder frame 306
+------
+------
+Viewfinder frame 307
+------
+------
+Viewfinder frame 308
+------
+------
+Viewfinder frame 309
+------
+------
+Viewfinder frame 310
+------
+------
+Viewfinder frame 311
+------
+------
+Viewfinder frame 312
+------
+------
+Viewfinder frame 313
+------
+------
+Viewfinder frame 314
+------
+------
+Viewfinder frame 315
+------
+------
+Viewfinder frame 316
+------
+------
+Viewfinder frame 317
+------
+------
+Viewfinder frame 318
+------
+------
+Viewfinder frame 319
+------
+------
+Viewfinder frame 320
+------
+------
+Viewfinder frame 321
+------
+------
+Viewfinder frame 322
+------
+------
+Viewfinder frame 323
+------
+------
+Viewfinder frame 324
+------
+------
+Viewfinder frame 325
+------
+------
+Viewfinder frame 326
+------
+------
+Viewfinder frame 327
+------
+------
+Viewfinder frame 328
+------
+------
+Viewfinder frame 329
+------
+------
+Viewfinder frame 330
+------
+------
+Viewfinder frame 331
+------
+------
+Viewfinder frame 332
+------
+------
+Viewfinder frame 333
+------
+------
+Viewfinder frame 334
+------
+------
+Viewfinder frame 335
+------
+------
+Viewfinder frame 336
+------
+------
+Viewfinder frame 337
+------
+------
+Viewfinder frame 338
+------
+------
+Viewfinder frame 339
+------
+------
+Viewfinder frame 340
+------
+------
+Viewfinder frame 341
+------
+------
+Viewfinder frame 342
+------
+------
+Viewfinder frame 343
+------
+------
+Viewfinder frame 344
+------
+------
+Viewfinder frame 345
+------
+------
+Viewfinder frame 346
+------
+------
+Viewfinder frame 347
+------
+------
+Viewfinder frame 348
+------
+------
+Viewfinder frame 349
+------
+------
+Viewfinder frame 350
+------
+------
+Viewfinder frame 351
+------
+------
+Viewfinder frame 352
+------
+------
+Viewfinder frame 353
+------
+------
+Viewfinder frame 354
+------
+------
+Viewfinder frame 355
+------
+------
+Viewfinder frame 356
+------
+------
+Viewfinder frame 357
+------
+------
+Viewfinder frame 358
+------
+------
+Viewfinder frame 359
+------
+------
+Viewfinder frame 360
+------
+------
+Viewfinder frame 361
+------
+------
+Viewfinder frame 362
+------
+------
+Viewfinder frame 363
+------
+------
+Viewfinder frame 364
+------
+------
+Viewfinder frame 365
+------
+------
+Viewfinder frame 366
+------
+------
+Viewfinder frame 367
+------
+------
+Viewfinder frame 368
+------
+------
+Viewfinder frame 369
+------
+------
+Viewfinder frame 370
+------
+------
+Viewfinder frame 371
+------
+------
+Viewfinder frame 372
+------
+------
+Viewfinder frame 373
+------
+------
+Viewfinder frame 374
+------
+------
+Viewfinder frame 375
+------
+------
+Viewfinder frame 376
+------
+------
+Viewfinder frame 377
+------
+------
+Viewfinder frame 378
+------
+------
+Viewfinder frame 379
+------
+------
+Viewfinder frame 380
+------
+------
+Viewfinder frame 381
+------
+------
+Viewfinder frame 382
+------
+------
+Viewfinder frame 383
+------
+------
+Viewfinder frame 384
+------
+------
+Viewfinder frame 385
+------
+------
+Viewfinder frame 386
+------
+------
+Viewfinder frame 387
+------
+------
+Viewfinder frame 388
+------
+------
+Viewfinder frame 389
+------
+------
+Viewfinder frame 390
+------
+------
+Viewfinder frame 391
+------
+------
+Viewfinder frame 392
+------
+------
+Viewfinder frame 393
+------
+------
+Viewfinder frame 394
+------
+------
+Viewfinder frame 395
+------
+------
+Viewfinder frame 396
+------
+------
+Viewfinder frame 397
+------
+------
+Viewfinder frame 398
+------
+------
+Viewfinder frame 399
+------
+------
+Viewfinder frame 400
+------
+------
+Viewfinder frame 401
+------
+------
+Viewfinder frame 402
+------
+------
+Viewfinder frame 403
+------
+------
+Viewfinder frame 404
+------
+------
+Viewfinder frame 405
+------
+------
+Viewfinder frame 406
+------
+------
+Viewfinder frame 407
+------
+------
+Viewfinder frame 408
+------
+------
+Viewfinder frame 409
+------
+------
+Viewfinder frame 410
+------
+------
+Viewfinder frame 411
+------
+------
+Viewfinder frame 412
+------
+------
+Viewfinder frame 413
+------
+------
+Viewfinder frame 414
+------
+------
+Viewfinder frame 415
+------
+------
+Viewfinder frame 416
+------
+------
+Viewfinder frame 417
+------
+------
+Viewfinder frame 418
+------
+------
+Viewfinder frame 419
+------
+------
+Viewfinder frame 420
+------
+------
+Viewfinder frame 421
+------
+------
+Viewfinder frame 422
+------
+------
+Viewfinder frame 423
+------
+------
+Viewfinder frame 424
+------
+------
+Viewfinder frame 425
+------
+------
+Viewfinder frame 426
+------
+------
+Viewfinder frame 427
+------
+------
+Viewfinder frame 428
+------
+------
+Viewfinder frame 429
+------
+------
+Viewfinder frame 430
+------
+------
+Viewfinder frame 431
+------
+------
+Viewfinder frame 432
+------
+------
+Viewfinder frame 433
+------
+------
+Viewfinder frame 434
+------
+------
+Viewfinder frame 435
+------
+------
+Viewfinder frame 436
+------
+------
+Viewfinder frame 437
+------
+------
+Viewfinder frame 438
+------
+------
+Viewfinder frame 439
+------
+------
+Viewfinder frame 440
+------
+------
+Viewfinder frame 441
+------
+------
+Viewfinder frame 442
+------
+------
+Viewfinder frame 443
+------
+------
+Viewfinder frame 444
+------
+------
+Viewfinder frame 445
+------
+------
+Viewfinder frame 446
+------
+------
+Viewfinder frame 447
+------
+------
+Viewfinder frame 448
+------
+------
+Viewfinder frame 449
+------
+------
+Viewfinder frame 450
+------
+------
+Viewfinder frame 451
+------
+------
+Viewfinder frame 452
+------
+------
+Viewfinder frame 453
+------
+------
+Viewfinder frame 454
+------
+------
+Viewfinder frame 455
+------
+------
+Viewfinder frame 456
+------
+------
+Viewfinder frame 457
+------
+------
+Viewfinder frame 458
+------
+------
+Viewfinder frame 459
+------
+------
+Viewfinder frame 460
+------
+------
+Viewfinder frame 461
+------
+------
+Viewfinder frame 462
+------
+------
+Viewfinder frame 463
+------
+------
+Viewfinder frame 464
+------
+------
+Viewfinder frame 465
+------
+------
+Viewfinder frame 466
+------
+------
+Viewfinder frame 467
+------
+------
+Viewfinder frame 468
+------
+------
+Viewfinder frame 469
+------
+------
+Viewfinder frame 470
+------
+------
+Viewfinder frame 471
+------
+------
+Viewfinder frame 472
+------
+------
+Viewfinder frame 473
+------
+------
+Viewfinder frame 474
+------
+------
+Viewfinder frame 475
+------
+------
+Viewfinder frame 476
+------
+------
+Viewfinder frame 477
+------
+------
+Viewfinder frame 478
+------
+------
+Viewfinder frame 479
+------
+------
+Viewfinder frame 480
+------
+------
+Viewfinder frame 481
+------
+------
+Viewfinder frame 482
+------
+------
+Viewfinder frame 483
+------
+------
+Viewfinder frame 484
+------
+------
+Viewfinder frame 485
+------
+------
+Viewfinder frame 486
+------
+------
+Viewfinder frame 487
+------
+------
+Viewfinder frame 488
+------
+------
+Viewfinder frame 489
+------
+------
+Viewfinder frame 490
+------
+------
+Viewfinder frame 491
+------
+------
+Viewfinder frame 492
+------
+------
+Viewfinder frame 493
+------
+------
+Viewfinder frame 494
+------
+------
+Viewfinder frame 495
+------
+------
+Viewfinder frame 496
+------
+------
+Viewfinder frame 497
+------
+------
+Viewfinder frame 498
+------
+------
+Viewfinder frame 499
+------
+------
+Viewfinder frame 500
+------
+------
+Viewfinder frame 501
+------
+------
+Viewfinder frame 502
+------
+------
+Viewfinder frame 503
+------
+------
+Viewfinder frame 504
+------
+------
+Viewfinder frame 505
+------
+------
+Viewfinder frame 506
+------
+------
+Viewfinder frame 507
+------
+------
+Viewfinder frame 508
+------
+------
+Viewfinder frame 509
+------
+------
+Viewfinder frame 510
+------
+------
+Viewfinder frame 511
+------
+------
+Viewfinder frame 512
+------
+------
+Viewfinder frame 513
+------
+------
+Viewfinder frame 514
+------
+------
+Viewfinder frame 515
+------
+------
+Viewfinder frame 516
+------
+------
+Viewfinder frame 517
+------
+------
+Viewfinder frame 518
+------
+------
+Viewfinder frame 519
+------
+------
+Viewfinder frame 520
+------
+------
+Viewfinder frame 521
+------
+------
+Viewfinder frame 522
+------
+------
+Viewfinder frame 523
+------
+------
+Viewfinder frame 524
+------
+------
+Viewfinder frame 525
+------
+------
+Viewfinder frame 526
+------
+------
+Viewfinder frame 527
+------
+------
+Viewfinder frame 528
+------
+------
+Viewfinder frame 529
+------
+------
+Viewfinder frame 530
+------
+------
+Viewfinder frame 531
+------
+------
+Viewfinder frame 532
+------
+------
+Viewfinder frame 533
+------
+------
+Viewfinder frame 534
+------
+------
+Viewfinder frame 535
+------
+------
+Viewfinder frame 536
+------
+------
+Viewfinder frame 537
+------
+------
+Viewfinder frame 538
+------
+------
+Viewfinder frame 539
+------
+------
+Viewfinder frame 540
+------
+------
+Viewfinder frame 541
+------
+------
+Viewfinder frame 542
+------
+------
+Viewfinder frame 543
+------
+------
+Viewfinder frame 544
+------
+------
+Viewfinder frame 545
+------
+------
+Viewfinder frame 546
+------
+------
+Viewfinder frame 547
+------
+------
+Viewfinder frame 548
+------
+------
+Viewfinder frame 549
+------
+------
+Viewfinder frame 550
+------
+------
+Viewfinder frame 551
+------
+------
+Viewfinder frame 552
+------
+------
+Viewfinder frame 553
+------
+------
+Viewfinder frame 554
+------
+------
+Viewfinder frame 555
+------
+------
+Viewfinder frame 556
+------
+------
+Viewfinder frame 557
+------
+------
+Viewfinder frame 558
+------
+------
+Viewfinder frame 559
+------
+------
+Viewfinder frame 560
+------
+------
+Viewfinder frame 561
+------
+------
+Viewfinder frame 562
+------
+------
+Viewfinder frame 563
+------
+------
+Viewfinder frame 564
+------
+------
+Viewfinder frame 565
+------
+------
+Viewfinder frame 566
+------
+------
+Viewfinder frame 567
+------
+------
+Viewfinder frame 568
+------
+------
+Viewfinder frame 569
+------
+------
+Viewfinder frame 570
+------
+------
+Viewfinder frame 571
+------
+------
+Viewfinder frame 572
+------
+------
+Viewfinder frame 573
+------
+------
+Viewfinder frame 574
+------
+------
+Viewfinder frame 575
+------
+------
+Viewfinder frame 576
+------
+------
+Viewfinder frame 577
+------
+------
+Viewfinder frame 578
+------
+------
+Viewfinder frame 579
+------
+------
+Viewfinder frame 580
+------
+------
+Viewfinder frame 581
+------
+------
+Viewfinder frame 582
+------
+------
+Viewfinder frame 583
+------
+------
+Viewfinder frame 584
+------
+------
+Viewfinder frame 585
+------
+------
+Viewfinder frame 586
+------
+------
+Viewfinder frame 587
+------
+------
+Viewfinder frame 588
+------
+------
+Viewfinder frame 589
+------
+------
+Viewfinder frame 590
+------
+------
+Viewfinder frame 591
+------
+------
+Viewfinder frame 592
+------
+------
+Viewfinder frame 593
+------
+------
+Viewfinder frame 594
+------
+------
+Viewfinder frame 595
+------
+------
+Viewfinder frame 596
+------
+------
+Viewfinder frame 597
+------
+------
+Viewfinder frame 598
+------
+------
+Viewfinder frame 599
+------
+------
+Viewfinder frame 600
+------
+------
+Viewfinder frame 601
+------
+------
+Viewfinder frame 602
+------
+------
+Viewfinder frame 603
+------
+------
+Viewfinder frame 604
+------
+------
+Viewfinder frame 605
+------
+------
+Viewfinder frame 606
+------
+------
+Viewfinder frame 607
+------
+------
+Viewfinder frame 608
+------
+------
+Viewfinder frame 609
+------
+------
+Viewfinder frame 610
+------
+------
+Viewfinder frame 611
+------
+------
+Viewfinder frame 612
+------
+------
+Viewfinder frame 613
+------
+------
+Viewfinder frame 614
+------
+------
+Viewfinder frame 615
+------
+------
+Viewfinder frame 616
+------
+------
+Viewfinder frame 617
+------
+------
+Viewfinder frame 618
+------
+------
+Viewfinder frame 619
+------
+------
+Viewfinder frame 620
+------
+------
+Viewfinder frame 621
+------
+------
+Viewfinder frame 622
+------
+------
+Viewfinder frame 623
+------
+------
+Viewfinder frame 624
+------
+------
+Viewfinder frame 625
+------
+------
+Viewfinder frame 626
+------
+------
+Viewfinder frame 627
+------
+------
+Viewfinder frame 628
+------
+------
+Viewfinder frame 629
+------
+------
+Viewfinder frame 630
+------
+------
+Viewfinder frame 631
+------
+------
+Viewfinder frame 632
+------
+------
+Viewfinder frame 633
+------
+------
+Viewfinder frame 634
+------
+------
+Viewfinder frame 635
+------
+------
+Viewfinder frame 636
+------
+------
+Viewfinder frame 637
+------
+------
+Viewfinder frame 638
+------
+------
+Viewfinder frame 639
+------
+------
+Viewfinder frame 640
+------
+------
+Viewfinder frame 641
+------
+------
+Viewfinder frame 642
+------
+------
+Viewfinder frame 643
+------
+------
+Viewfinder frame 644
+------
+------
+Viewfinder frame 645
+------
+------
+Viewfinder frame 646
+------
+------
+Viewfinder frame 647
+------
+------
+Viewfinder frame 648
+------
+------
+Viewfinder frame 649
+------
+------
+Viewfinder frame 650
+------
+------
+Viewfinder frame 651
+------
+------
+Viewfinder frame 652
+------
+------
+Viewfinder frame 653
+------
+------
+Viewfinder frame 654
+------
+------
+Viewfinder frame 655
+------
+------
+Viewfinder frame 656
+------
+------
+Viewfinder frame 657
+------
+------
+Viewfinder frame 658
+------
+------
+Viewfinder frame 659
+------
+------
+Viewfinder frame 660
+------
+------
+Viewfinder frame 661
+------
+------
+Viewfinder frame 662
+------
+------
+Viewfinder frame 663
+------
+------
+Viewfinder frame 664
+------
+------
+Viewfinder frame 665
+------
+------
+Viewfinder frame 666
+------
+------
+Viewfinder frame 667
+------
+------
+Viewfinder frame 668
+------
+------
+Viewfinder frame 669
+------
+------
+Viewfinder frame 670
+------
+------
+Viewfinder frame 671
+------
+------
+Viewfinder frame 672
+------
+------
+Viewfinder frame 673
+------
+------
+Viewfinder frame 674
+------
+------
+Viewfinder frame 675
+------
+------
+Viewfinder frame 676
+------
+------
+Viewfinder frame 677
+------
+------
+Viewfinder frame 678
+------
+------
+Viewfinder frame 679
+------
+------
+Viewfinder frame 680
+------
+------
+Viewfinder frame 681
+------
+------
+Viewfinder frame 682
+------
+------
+Viewfinder frame 683
+------
+------
+Viewfinder frame 684
+------
+------
+Viewfinder frame 685
+------
+------
+Viewfinder frame 686
+------
+------
+Viewfinder frame 687
+------
+------
+Viewfinder frame 688
+------
+------
+Viewfinder frame 689
+------
+------
+Viewfinder frame 690
+------
+------
+Viewfinder frame 691
+------
+------
+Viewfinder frame 692
+------
+------
+Viewfinder frame 693
+------
+------
+Viewfinder frame 694
+------
+------
+Viewfinder frame 695
+------
+------
+Viewfinder frame 696
+------
+------
+Viewfinder frame 697
+------
+------
+Viewfinder frame 698
+------
+------
+Viewfinder frame 699
+------
+------
+Viewfinder frame 700
+------
+------
+Viewfinder frame 701
+------
+------
+Viewfinder frame 702
+------
+------
+Viewfinder frame 703
+------
+------
+Viewfinder frame 704
+------
+------
+Viewfinder frame 705
+------
+------
+Viewfinder frame 706
+------
+------
+Viewfinder frame 707
+------
+------
+Viewfinder frame 708
+------
+------
+Viewfinder frame 709
+------
+------
+Viewfinder frame 710
+------
+------
+Viewfinder frame 711
+------
+------
+Viewfinder frame 712
+------
+------
+Viewfinder frame 713
+------
+------
+Viewfinder frame 714
+------
+------
+Viewfinder frame 715
+------
+------
+Viewfinder frame 716
+------
+------
+Viewfinder frame 717
+------
+------
+Viewfinder frame 718
+------
+------
+Viewfinder frame 719
+------
+------
+Viewfinder frame 720
+------
+------
+Viewfinder frame 721
+------
+------
+Viewfinder frame 722
+------
+------
+Viewfinder frame 723
+------
+------
+Viewfinder frame 724
+------
+------
+Viewfinder frame 725
+------
+------
+Viewfinder frame 726
+------
+------
+Viewfinder frame 727
+------
+------
+Viewfinder frame 728
+------
+------
+Viewfinder frame 729
+------
+------
+Viewfinder frame 730
+------
+------
+Viewfinder frame 731
+------
+------
+Viewfinder frame 732
+------
+------
+Viewfinder frame 733
+------
+------
+Viewfinder frame 734
+------
+------
+Viewfinder frame 735
+------
+------
+Viewfinder frame 736
+------
+------
+Viewfinder frame 737
+------
+------
+Viewfinder frame 738
+------
+------
+Viewfinder frame 739
+------
+------
+Viewfinder frame 740
+------
+------
+Viewfinder frame 741
+------
+------
+Viewfinder frame 742
+------
+------
+Viewfinder frame 743
+------
+------
+Viewfinder frame 744
+------
+------
+Viewfinder frame 745
+------
+------
+Viewfinder frame 746
+------
+------
+Viewfinder frame 747
+------
+------
+Viewfinder frame 748
+------
+------
+Viewfinder frame 749
+------
+------
+Viewfinder frame 750
+------
+------
+Viewfinder frame 751
+------
+------
+Viewfinder frame 752
+------
+------
+Viewfinder frame 753
+------
+------
+Viewfinder frame 754
+------
+------
+Viewfinder frame 755
+------
+------
+Viewfinder frame 756
+------
+------
+Viewfinder frame 757
+------
+------
+Viewfinder frame 758
+------
+------
+Viewfinder frame 759
+------
+------
+Viewfinder frame 760
+------
+------
+Viewfinder frame 761
+------
+------
+Viewfinder frame 762
+------
+------
+Viewfinder frame 763
+------
+------
+Viewfinder frame 764
+------
+------
+Viewfinder frame 765
+------
+------
+Viewfinder frame 766
+------
+------
+Viewfinder frame 767
+------
+------
+Viewfinder frame 768
+------
+------
+Viewfinder frame 769
+------
+------
+Viewfinder frame 770
+------
+------
+Viewfinder frame 771
+------
+------
+Viewfinder frame 772
+------
+------
+Viewfinder frame 773
+------
+------
+Viewfinder frame 774
+------
+------
+Viewfinder frame 775
+------
+------
+Viewfinder frame 776
+------
+------
+Viewfinder frame 777
+------
+------
+Viewfinder frame 778
+------
+------
+Viewfinder frame 779
+------
+------
+Viewfinder frame 780
+------
+------
+Viewfinder frame 781
+------
+------
+Viewfinder frame 782
+------
+------
+Viewfinder frame 783
+------
+------
+Viewfinder frame 784
+------
+------
+Viewfinder frame 785
+------
+------
+Viewfinder frame 786
+------
+------
+Viewfinder frame 787
+------
+------
+Viewfinder frame 788
+------
+------
+Viewfinder frame 789
+------
+------
+Viewfinder frame 790
+------
+------
+Viewfinder frame 791
+------
+------
+Viewfinder frame 792
+------
+------
+Viewfinder frame 793
+------
+------
+Viewfinder frame 794
+------
+------
+Viewfinder frame 795
+------
+------
+Viewfinder frame 796
+------
+------
+Viewfinder frame 797
+------
+------
+Viewfinder frame 798
+------
+------
+Viewfinder frame 799
+------
+------
+Viewfinder frame 800
+------
+------
+Viewfinder frame 801
+------
+------
+Viewfinder frame 802
+------
+------
+Viewfinder frame 803
+------
+------
+Viewfinder frame 804
+------
+------
+Viewfinder frame 805
+------
+------
+Viewfinder frame 806
+------
+------
+Viewfinder frame 807
+------
+------
+Viewfinder frame 808
+------
+------
+Viewfinder frame 809
+------
+------
+Viewfinder frame 810
+------
+------
+Viewfinder frame 811
+------
+------
+Viewfinder frame 812
+------
+------
+Viewfinder frame 813
+------
+------
+Viewfinder frame 814
+------
+------
+Viewfinder frame 815
+------
+------
+Viewfinder frame 816
+------
+------
+Viewfinder frame 817
+------
+------
+Viewfinder frame 818
+------
+------
+Viewfinder frame 819
+------
+------
+Viewfinder frame 820
+------
+------
+Viewfinder frame 821
+------
+------
+Viewfinder frame 822
+------
+------
+Viewfinder frame 823
+------
+------
+Viewfinder frame 824
+------
+------
+Viewfinder frame 825
+------
+------
+Viewfinder frame 826
+------
+------
+Viewfinder frame 827
+------
+------
+Viewfinder frame 828
+------
+------
+Viewfinder frame 829
+------
+------
+Viewfinder frame 830
+------
+------
+Viewfinder frame 831
+------
+------
+Viewfinder frame 832
+------
+------
+Viewfinder frame 833
+------
+------
+Viewfinder frame 834
+------
+------
+Viewfinder frame 835
+------
+------
+Viewfinder frame 836
+------
+------
+Viewfinder frame 837
+------
+------
+Viewfinder frame 838
+------
+------
+Viewfinder frame 839
+------
+------
+Viewfinder frame 840
+------
+------
+Viewfinder frame 841
+------
+------
+Viewfinder frame 842
+------
+------
+Viewfinder frame 843
+------
+------
+Viewfinder frame 844
+------
+------
+Viewfinder frame 845
+------
+------
+Viewfinder frame 846
+------
+------
+Viewfinder frame 847
+------
+------
+Viewfinder frame 848
+------
+------
+Viewfinder frame 849
+------
+------
+Viewfinder frame 850
+------
+------
+Viewfinder frame 851
+------
+------
+Viewfinder frame 852
+------
+------
+Viewfinder frame 853
+------
+------
+Viewfinder frame 854
+------
+------
+Viewfinder frame 855
+------
+------
+Viewfinder frame 856
+------
+------
+Viewfinder frame 857
+------
+------
+Viewfinder frame 858
+------
+------
+Viewfinder frame 859
+------
+------
+Viewfinder frame 860
+------
+------
+Viewfinder frame 861
+------
+------
+Viewfinder frame 862
+------
+------
+Viewfinder frame 863
+------
+------
+Viewfinder frame 864
+------
+------
+Viewfinder frame 865
+------
+------
+Viewfinder frame 866
+------
+------
+Viewfinder frame 867
+------
+------
+Viewfinder frame 868
+------
+------
+Viewfinder frame 869
+------
+------
+Viewfinder frame 870
+------
+------
+Viewfinder frame 871
+------
+------
+Viewfinder frame 872
+------
+------
+Viewfinder frame 873
+------
+------
+Viewfinder frame 874
+------
+------
+Viewfinder frame 875
+------
+------
+Viewfinder frame 876
+------
+------
+Viewfinder frame 877
+------
+------
+Viewfinder frame 878
+------
+------
+Viewfinder frame 879
+------
+------
+Viewfinder frame 880
+------
+------
+Viewfinder frame 881
+------
+------
+Viewfinder frame 882
+------
+------
+Viewfinder frame 883
+------
+------
+Viewfinder frame 884
+------
+------
+Viewfinder frame 885
+------
+------
+Viewfinder frame 886
+------
+------
+Viewfinder frame 887
+------
+------
+Viewfinder frame 888
+------
+------
+Viewfinder frame 889
+------
+------
+Viewfinder frame 890
+------
+------
+Viewfinder frame 891
+------
+------
+Viewfinder frame 892
+------
+------
+Viewfinder frame 893
+------
+------
+Viewfinder frame 894
+------
+------
+Viewfinder frame 895
+------
+------
+Viewfinder frame 896
+------
+------
+Viewfinder frame 897
+------
+------
+Viewfinder frame 898
+------
+------
+Viewfinder frame 899
+------
+------
+Viewfinder frame 900
+------
+------
+Viewfinder frame 901
+------
+------
+Viewfinder frame 902
+------
+------
+Viewfinder frame 903
+------
+------
+Viewfinder frame 904
+------
+------
+Viewfinder frame 905
+------
+------
+Viewfinder frame 906
+------
+------
+Viewfinder frame 907
+------
+------
+Viewfinder frame 908
+------
+------
+Viewfinder frame 909
+------
+------
+Viewfinder frame 910
+------
+------
+Viewfinder frame 911
+------
+------
+Viewfinder frame 912
+------
+------
+Viewfinder frame 913
+------
+------
+Viewfinder frame 914
+------
+------
+Viewfinder frame 915
+------
+------
+Viewfinder frame 916
+------
+------
+Viewfinder frame 917
+------
+------
+Viewfinder frame 918
+------
+------
+Viewfinder frame 919
+------
+------
+Viewfinder frame 920
+------
+------
+Viewfinder frame 921
+------
+------
+Viewfinder frame 922
+------
+------
+Viewfinder frame 923
+------
+------
+Viewfinder frame 924
+------
+------
+Viewfinder frame 925
+------
+------
+Viewfinder frame 926
+------
+------
+Viewfinder frame 927
+------
+------
+Viewfinder frame 928
+------
+------
+Viewfinder frame 929
+------
+------
+Viewfinder frame 930
+------
+------
+Viewfinder frame 931
+------
+------
+Viewfinder frame 932
+------
+------
+Viewfinder frame 933
+------
+------
+Viewfinder frame 934
+------
+------
+Viewfinder frame 935
+------
+------
+Viewfinder frame 936
+------
+------
+Viewfinder frame 937
+------
+------
+Viewfinder frame 938
+------
+------
+Viewfinder frame 939
+------
+------
+Viewfinder frame 940
+------
+------
+Viewfinder frame 941
+------
+------
+Viewfinder frame 942
+------
+------
+Viewfinder frame 943
+------
+------
+Viewfinder frame 944
+------
+------
+Viewfinder frame 945
+------
+------
+Viewfinder frame 946
+------
+------
+Viewfinder frame 947
+------
+------
+Viewfinder frame 948
+------
+------
+Viewfinder frame 949
+------
+------
+Viewfinder frame 950
+------
+------
+Viewfinder frame 951
+------
+------
+Viewfinder frame 952
+------
+------
+Viewfinder frame 953
+------
+------
+Viewfinder frame 954
+------
+------
+Viewfinder frame 955
+------
+------
+Viewfinder frame 956
+------
+------
+Viewfinder frame 957
+------
+------
+Viewfinder frame 958
+------
+------
+Viewfinder frame 959
+------
+------
+Viewfinder frame 960
+------
+------
+Viewfinder frame 961
+------
+------
+Viewfinder frame 962
+------
+------
+Viewfinder frame 963
+------
+------
+Viewfinder frame 964
+------
+------
+Viewfinder frame 965
+------
+------
+Viewfinder frame 966
+------
+------
+Viewfinder frame 967
+------
+------
+Viewfinder frame 968
+------
+------
+Viewfinder frame 969
+------
+------
+Viewfinder frame 970
+------
+------
+Viewfinder frame 971
+------
+------
+Viewfinder frame 972
+------
+------
+Viewfinder frame 973
+------
+------
+Viewfinder frame 974
+------
+------
+Viewfinder frame 975
+------
+------
+Viewfinder frame 976
+------
+------
+Viewfinder frame 977
+------
+------
+Viewfinder frame 978
+------
+------
+Viewfinder frame 979
+------
+------
+Viewfinder frame 980
+------
+------
+Viewfinder frame 981
+------
+------
+Viewfinder frame 982
+------
+------
+Viewfinder frame 983
+------
+------
+Viewfinder frame 984
+------
+------
+Viewfinder frame 985
+------
+------
+Viewfinder frame 986
+------
+------
+Viewfinder frame 987
+------
+------
+Viewfinder frame 988
+------
+------
+Viewfinder frame 989
+------
+------
+Viewfinder frame 990
+------
+------
+Viewfinder frame 991
+------
+------
+Viewfinder frame 992
+------
+------
+Viewfinder frame 993
+------
+------
+Viewfinder frame 994
+------
+------
+Viewfinder frame 995
+------
+------
+Viewfinder frame 996
+------
+------
+Viewfinder frame 997
+------
+------
+Viewfinder frame 998
+------
+------
+Viewfinder frame 999
+------
+------
+Viewfinder frame 1000
+------
+------
+Viewfinder frame 1001
+------
+------
+Viewfinder frame 1002
+------
+------
+Viewfinder frame 1003
+------
+------
+Viewfinder frame 1004
+------
+------
+Viewfinder frame 1005
+------
+------
+Viewfinder frame 1006
+------
+------
+Viewfinder frame 1007
+------
+------
+Viewfinder frame 1008
+------
+------
+Viewfinder frame 1009
+------
+------
+Viewfinder frame 1010
+------
+------
+Viewfinder frame 1011
+------
+------
+Viewfinder frame 1012
+------
+------
+Viewfinder frame 1013
+------
+------
+Viewfinder frame 1014
+------
+------
+Viewfinder frame 1015
+------
+------
+Viewfinder frame 1016
+------
+------
+Viewfinder frame 1017
+------
+------
+Viewfinder frame 1018
+------
+------
+Viewfinder frame 1019
+------
+------
+Viewfinder frame 1020
+------
+------
+Viewfinder frame 1021
+------
+------
+Viewfinder frame 1022
+------
+------
+Viewfinder frame 1023
+------
+------
+Viewfinder frame 1024
+------
+------
+Viewfinder frame 1025
+------
+------
+Viewfinder frame 1026
+------
+------
+Viewfinder frame 1027
+------
+------
+Viewfinder frame 1028
+------
+------
+Viewfinder frame 1029
+------
+------
+Viewfinder frame 1030
+------
+------
+Viewfinder frame 1031
+------
+------
+Viewfinder frame 1032
+------
+------
+Viewfinder frame 1033
+------
+------
+Viewfinder frame 1034
+------
+------
+Viewfinder frame 1035
+------
+------
+Viewfinder frame 1036
+------
+------
+Viewfinder frame 1037
+------
+------
+Viewfinder frame 1038
+------
+------
+Viewfinder frame 1039
+------
+------
+Viewfinder frame 1040
+------
+------
+Viewfinder frame 1041
+------
+------
+Viewfinder frame 1042
+------
+------
+Viewfinder frame 1043
+------
+------
+Viewfinder frame 1044
+------
+------
+Viewfinder frame 1045
+------
+------
+Viewfinder frame 1046
+------
+------
+Viewfinder frame 1047
+------
+------
+Viewfinder frame 1048
+------
+------
+Viewfinder frame 1049
+------
+------
+Viewfinder frame 1050
+------
+------
+Viewfinder frame 1051
+------
+------
+Viewfinder frame 1052
+------
+------
+Viewfinder frame 1053
+------
+------
+Viewfinder frame 1054
+------
+------
+Viewfinder frame 1055
+------
+------
+Viewfinder frame 1056
+------
+------
+Viewfinder frame 1057
+------
+------
+Viewfinder frame 1058
+------
+------
+Viewfinder frame 1059
+------
+------
+Viewfinder frame 1060
+------
+------
+Viewfinder frame 1061
+------
+------
+Viewfinder frame 1062
+------
+------
+Viewfinder frame 1063
+------
+------
+Viewfinder frame 1064
+------
+------
+Viewfinder frame 1065
+------
+------
+Viewfinder frame 1066
+------
+------
+Viewfinder frame 1067
+------
+------
+Viewfinder frame 1068
+------
+------
+Viewfinder frame 1069
+------
+------
+Viewfinder frame 1070
+------
+------
+Viewfinder frame 1071
+------
+------
+Viewfinder frame 1072
+------
+------
+Viewfinder frame 1073
+------
+------
+Viewfinder frame 1074
+------
+------
+Viewfinder frame 1075
+------
+------
+Viewfinder frame 1076
+------
+------
+Viewfinder frame 1077
+------
+------
+Viewfinder frame 1078
+------
+------
+Viewfinder frame 1079
+------
+------
+Viewfinder frame 1080
+------
+------
+Viewfinder frame 1081
+------
+------
+Viewfinder frame 1082
+------
+------
+Viewfinder frame 1083
+------
+------
+Viewfinder frame 1084
+------
+------
+Viewfinder frame 1085
+------
+------
+Viewfinder frame 1086
+------
+------
+Viewfinder frame 1087
+------
+------
+Viewfinder frame 1088
+------
+------
+Viewfinder frame 1089
+------
+------
+Viewfinder frame 1090
+------
+------
+Viewfinder frame 1091
+------
+------
+Viewfinder frame 1092
+------
+------
+Viewfinder frame 1093
+------
+------
+Viewfinder frame 1094
+------
+------
+Viewfinder frame 1095
+------
+------
+Viewfinder frame 1096
+------
+------
+Viewfinder frame 1097
+------
+------
+Viewfinder frame 1098
+------
+------
+Viewfinder frame 1099
+------
+------
+Viewfinder frame 1100
+------
+------
+Viewfinder frame 1101
+------
+------
+Viewfinder frame 1102
+------
+------
+Viewfinder frame 1103
+------
+------
+Viewfinder frame 1104
+------
+------
+Viewfinder frame 1105
+------
+------
+Viewfinder frame 1106
+------
+------
+Viewfinder frame 1107
+------
+------
+Viewfinder frame 1108
+------
+------
+Viewfinder frame 1109
+------
+------
+Viewfinder frame 1110
+------
+------
+Viewfinder frame 1111
+------
+------
+Viewfinder frame 1112
+------
+------
+Viewfinder frame 1113
+------
+------
+Viewfinder frame 1114
+------
+------
+Viewfinder frame 1115
+------
+------
+Viewfinder frame 1116
+------
+------
+Viewfinder frame 1117
+------
+------
+Viewfinder frame 1118
+------
+------
+Viewfinder frame 1119
+------
+------
+Viewfinder frame 1120
+------
+------
+Viewfinder frame 1121
+------
+------
+Viewfinder frame 1122
+------
+------
+Viewfinder frame 1123
+------
+------
+Viewfinder frame 1124
+------
+------
+Viewfinder frame 1125
+------
+------
+Viewfinder frame 1126
+------
+------
+Viewfinder frame 1127
+------
+------
+Viewfinder frame 1128
+------
+------
+Viewfinder frame 1129
+------
+------
+Viewfinder frame 1130
+------
+------
+Viewfinder frame 1131
+------
+------
+Viewfinder frame 1132
+------
+------
+Viewfinder frame 1133
+------
+------
+Viewfinder frame 1134
+------
+------
+Viewfinder frame 1135
+------
+------
+Viewfinder frame 1136
+------
+------
+Viewfinder frame 1137
+------
+------
+Viewfinder frame 1138
+------
+------
+Viewfinder frame 1139
+------
+------
+Viewfinder frame 1140
+------
+------
+Viewfinder frame 1141
+------
+------
+Viewfinder frame 1142
+------
+------
+Viewfinder frame 1143
+------
+------
+Viewfinder frame 1144
+------
+------
+Viewfinder frame 1145
+------
+------
+Viewfinder frame 1146
+------
+------
+Viewfinder frame 1147
+------
+------
+Viewfinder frame 1148
+------
+------
+Viewfinder frame 1149
+------
+------
+Viewfinder frame 1150
+------
+------
+Viewfinder frame 1151
+------
+------
+Viewfinder frame 1152
+------
+------
+Viewfinder frame 1153
+------
+------
+Viewfinder frame 1154
+------
+------
+Viewfinder frame 1155
+------
+------
+Viewfinder frame 1156
+------
+------
+Viewfinder frame 1157
+------
+------
+Viewfinder frame 1158
+------
+------
+Viewfinder frame 1159
+------
+------
+Viewfinder frame 1160
+------
+------
+Viewfinder frame 1161
+------
+------
+Viewfinder frame 1162
+------
+------
+Viewfinder frame 1163
+------
+------
+Viewfinder frame 1164
+------
+------
+Viewfinder frame 1165
+------
+------
+Viewfinder frame 1166
+------
+------
+Viewfinder frame 1167
+------
+------
+Viewfinder frame 1168
+------
+------
+Viewfinder frame 1169
+------
+------
+Viewfinder frame 1170
+------
+------
+Viewfinder frame 1171
+------
+------
+Viewfinder frame 1172
+------
+------
+Viewfinder frame 1173
+------
+------
+Viewfinder frame 1174
+------
+------
+Viewfinder frame 1175
+------
+------
+Viewfinder frame 1176
+------
+------
+Viewfinder frame 1177
+------
+------
+Viewfinder frame 1178
+------
+------
+Viewfinder frame 1179
+------
+------
+Viewfinder frame 1180
+------
+------
+Viewfinder frame 1181
+------
+------
+Viewfinder frame 1182
+------
+------
+Viewfinder frame 1183
+------
+------
+Viewfinder frame 1184
+------
+------
+Viewfinder frame 1185
+------
+------
+Viewfinder frame 1186
+------
+------
+Viewfinder frame 1187
+------
+------
+Viewfinder frame 1188
+------
+------
+Viewfinder frame 1189
+------
+------
+Viewfinder frame 1190
+------
+------
+Viewfinder frame 1191
+------
+------
+Viewfinder frame 1192
+------
+------
+Viewfinder frame 1193
+------
+------
+Viewfinder frame 1194
+------
+------
+Viewfinder frame 1195
+------
+------
+Viewfinder frame 1196
+------
+------
+Viewfinder frame 1197
+------
+------
+Viewfinder frame 1198
+------
+------
+Viewfinder frame 1199
+------
+------
+Viewfinder frame 1200
+------
+------
+Viewfinder frame 1201
+------
+------
+Viewfinder frame 1202
+------
+------
+Viewfinder frame 1203
+------
+------
+Viewfinder frame 1204
+------
+------
+Viewfinder frame 1205
+------
+------
+Viewfinder frame 1206
+------
+------
+Viewfinder frame 1207
+------
+------
+Viewfinder frame 1208
+------
+------
+Viewfinder frame 1209
+------
+------
+Viewfinder frame 1210
+------
+------
+Viewfinder frame 1211
+------
+------
+Viewfinder frame 1212
+------
+------
+Viewfinder frame 1213
+------
+------
+Viewfinder frame 1214
+------
+------
+Viewfinder frame 1215
+------
+------
+Viewfinder frame 1216
+------
+------
+Viewfinder frame 1217
+------
+------
+Viewfinder frame 1218
+------
+------
+Viewfinder frame 1219
+------
+------
+Viewfinder frame 1220
+------
+------
+Viewfinder frame 1221
+------
+------
+Viewfinder frame 1222
+------
+------
+Viewfinder frame 1223
+------
+------
+Viewfinder frame 1224
+------
+------
+Viewfinder frame 1225
+------
+------
+Viewfinder frame 1226
+------
+------
+Viewfinder frame 1227
+------
+------
+Viewfinder frame 1228
+------
+------
+Viewfinder frame 1229
+------
+------
+Viewfinder frame 1230
+------
+------
+Viewfinder frame 1231
+------
+------
+Viewfinder frame 1232
+------
+------
+Viewfinder frame 1233
+------
+------
+Viewfinder frame 1234
+------
+------
+Viewfinder frame 1235
+------
+------
+Viewfinder frame 1236
+------
+------
+Viewfinder frame 1237
+------
+------
+Viewfinder frame 1238
+------
+------
+Viewfinder frame 1239
+------
+------
+Viewfinder frame 1240
+------
+------
+Viewfinder frame 1241
+------
+------
+Viewfinder frame 1242
+------
+------
+Viewfinder frame 1243
+------
+------
+Viewfinder frame 1244
+------
+------
+Viewfinder frame 1245
+------
+------
+Viewfinder frame 1246
+------
+------
+Viewfinder frame 1247
+------
+------
+Viewfinder frame 1248
+------
+------
+Viewfinder frame 1249
+------
+------
+Viewfinder frame 1250
+------
+------
+Viewfinder frame 1251
+------
+------
+Viewfinder frame 1252
+------
+------
+Viewfinder frame 1253
+------
+------
+Viewfinder frame 1254
+------
+------
+Viewfinder frame 1255
+------
+------
+Viewfinder frame 1256
+------
+------
+Viewfinder frame 1257
+------
+------
+Viewfinder frame 1258
+------
+------
+Viewfinder frame 1259
+------
+------
+Viewfinder frame 1260
+------
+------
+Viewfinder frame 1261
+------
+------
+Viewfinder frame 1262
+------
+------
+Viewfinder frame 1263
+------
+------
+Viewfinder frame 1264
+------
+------
+Viewfinder frame 1265
+------
+------
+Viewfinder frame 1266
+------
+------
+Viewfinder frame 1267
+------
+------
+Viewfinder frame 1268
+------
+------
+Viewfinder frame 1269
+------
+------
+Viewfinder frame 1270
+------
+------
+Viewfinder frame 1271
+------
+------
+Viewfinder frame 1272
+------
+------
+Viewfinder frame 1273
+------
+------
+Viewfinder frame 1274
+------
+------
+Viewfinder frame 1275
+------
+------
+Viewfinder frame 1276
+------
+------
+Viewfinder frame 1277
+------
+------
+Viewfinder frame 1278
+------
+------
+Viewfinder frame 1279
+------
+------
+Viewfinder frame 1280
+------
+------
+Viewfinder frame 1281
+------
+------
+Viewfinder frame 1282
+------
+------
+Viewfinder frame 1283
+------
+------
+Viewfinder frame 1284
+------
+------
+Viewfinder frame 1285
+------
+------
+Viewfinder frame 1286
+------
+------
+Viewfinder frame 1287
+------
+------
+Viewfinder frame 1288
+------
+------
+Viewfinder frame 1289
+------
+------
+Viewfinder frame 1290
+------
+------
+Viewfinder frame 1291
+------
+------
+Viewfinder frame 1292
+------
+------
+Viewfinder frame 1293
+------
+------
+Viewfinder frame 1294
+------
+------
+Viewfinder frame 1295
+------
+------
+Viewfinder frame 1296
+------
+------
+Viewfinder frame 1297
+------
+------
+Viewfinder frame 1298
+------
+------
+Viewfinder frame 1299
+------
+------
+Viewfinder frame 1300
+------
+------
+Viewfinder frame 1301
+------
+------
+Viewfinder frame 1302
+------
+------
+Viewfinder frame 1303
+------
+------
+Viewfinder frame 1304
+------
+------
+Viewfinder frame 1305
+------
+------
+Viewfinder frame 1306
+------
+------
+Viewfinder frame 1307
+------
+------
+Viewfinder frame 1308
+------
+------
+Viewfinder frame 1309
+------
+------
+Viewfinder frame 1310
+------
+------
+Viewfinder frame 1311
+------
+------
+Viewfinder frame 1312
+------
+------
+Viewfinder frame 1313
+------
+------
+Viewfinder frame 1314
+------
+------
+Viewfinder frame 1315
+------
+------
+Viewfinder frame 1316
+------
+------
+Viewfinder frame 1317
+------
+------
+Viewfinder frame 1318
+------
+------
+Viewfinder frame 1319
+------
+------
+Viewfinder frame 1320
+------
+------
+Viewfinder frame 1321
+------
+------
+Viewfinder frame 1322
+------
+------
+Viewfinder frame 1323
+------
+------
+Viewfinder frame 1324
+------
+------
+Viewfinder frame 1325
+------
+------
+Viewfinder frame 1326
+------
+------
+Viewfinder frame 1327
+------
+------
+Viewfinder frame 1328
+------
+------
+Viewfinder frame 1329
+------
+------
+Viewfinder frame 1330
+------
+------
+Viewfinder frame 1331
+------
+------
+Viewfinder frame 1332
+------
+------
+Viewfinder frame 1333
+------
+------
+Viewfinder frame 1334
+------
+------
+Viewfinder frame 1335
+------
+------
+Viewfinder frame 1336
+------
+------
+Viewfinder frame 1337
+------
+------
+Viewfinder frame 1338
+------
+------
+Viewfinder frame 1339
+------
+------
+Viewfinder frame 1340
+------
+------
+Viewfinder frame 1341
+------
+------
+Viewfinder frame 1342
+------
+------
+Viewfinder frame 1343
+------
+------
+Viewfinder frame 1344
+------
+------
+Viewfinder frame 1345
+------
+------
+Viewfinder frame 1346
+------
+------
+Viewfinder frame 1347
+------
+------
+Viewfinder frame 1348
+------
+------
+Viewfinder frame 1349
+------
+------
+Viewfinder frame 1350
+------
+------
+Viewfinder frame 1351
+------
+------
+Viewfinder frame 1352
+------
+------
+Viewfinder frame 1353
+------
+------
+Viewfinder frame 1354
+------
+------
+Viewfinder frame 1355
+------
+------
+Viewfinder frame 1356
+------
+------
+Viewfinder frame 1357
+------
+------
+Viewfinder frame 1358
+------
+------
+Viewfinder frame 1359
+------
+------
+Viewfinder frame 1360
+------
+------
+Viewfinder frame 1361
+------
+------
+Viewfinder frame 1362
+------
+------
+Viewfinder frame 1363
+------
+------
+Viewfinder frame 1364
+------
+------
+Viewfinder frame 1365
+------
+------
+Viewfinder frame 1366
+------
+------
+Viewfinder frame 1367
+------
+------
+Viewfinder frame 1368
+------
+------
+Viewfinder frame 1369
+------
+------
+Viewfinder frame 1370
+------
+------
+Viewfinder frame 1371
+------
+------
+Viewfinder frame 1372
+------
+------
+Viewfinder frame 1373
+------
+------
+Viewfinder frame 1374
+------
+------
+Viewfinder frame 1375
+------
+------
+Viewfinder frame 1376
+------
+------
+Viewfinder frame 1377
+------
+------
+Viewfinder frame 1378
+------
+------
+Viewfinder frame 1379
+------
+------
+Viewfinder frame 1380
+------
+------
+Viewfinder frame 1381
+------
+------
+Viewfinder frame 1382
+------
+------
+Viewfinder frame 1383
+------
+------
+Viewfinder frame 1384
+------
+------
+Viewfinder frame 1385
+------
+------
+Viewfinder frame 1386
+------
+------
+Viewfinder frame 1387
+------
+------
+Viewfinder frame 1388
+------
+------
+Viewfinder frame 1389
+------
+------
+Viewfinder frame 1390
+------
+------
+Viewfinder frame 1391
+------
+------
+Viewfinder frame 1392
+------
+------
+Viewfinder frame 1393
+------
+------
+Viewfinder frame 1394
+------
+------
+Viewfinder frame 1395
+------
+------
+Viewfinder frame 1396
+------
+------
+Viewfinder frame 1397
+------
+------
+Viewfinder frame 1398
+------
+------
+Viewfinder frame 1399
+------
+------
+Viewfinder frame 1400
+------
+------
+Viewfinder frame 1401
+------
+------
+Viewfinder frame 1402
+------
+------
+Viewfinder frame 1403
+------
+------
+Viewfinder frame 1404
+------
+------
+Viewfinder frame 1405
+------
+------
+Viewfinder frame 1406
+------
+------
+Viewfinder frame 1407
+------
+------
+Viewfinder frame 1408
+------
+------
+Viewfinder frame 1409
+------
+------
+Viewfinder frame 1410
+------
+------
+Viewfinder frame 1411
+------
+------
+Viewfinder frame 1412
+------
+------
+Viewfinder frame 1413
+------
+------
+Viewfinder frame 1414
+------
+------
+Viewfinder frame 1415
+------
+------
+Viewfinder frame 1416
+------
+------
+Viewfinder frame 1417
+------
+------
+Viewfinder frame 1418
+------
+------
+Viewfinder frame 1419
+------
+------
+Viewfinder frame 1420
+------
+------
+Viewfinder frame 1421
+------
+------
+Viewfinder frame 1422
+------
+------
+Viewfinder frame 1423
+------
+------
+Viewfinder frame 1424
+------
+------
+Viewfinder frame 1425
+------
+------
+Viewfinder frame 1426
+------
+------
+Viewfinder frame 1427
+------
+------
+Viewfinder frame 1428
+------
+------
+Viewfinder frame 1429
+------
+------
+Viewfinder frame 1430
+------
+------
+Viewfinder frame 1431
+------
+------
+Viewfinder frame 1432
+------
+------
+Viewfinder frame 1433
+------
+------
+Viewfinder frame 1434
+------
+------
+Viewfinder frame 1435
+------
+------
+Viewfinder frame 1436
+------
+------
+Viewfinder frame 1437
+------
+------
+Viewfinder frame 1438
+------
+------
+Viewfinder frame 1439
+------
+------
+Viewfinder frame 1440
+------
+------
+Viewfinder frame 1441
+------
+------
+Viewfinder frame 1442
+------
+------
+Viewfinder frame 1443
+------
+------
+Viewfinder frame 1444
+------
+------
+Viewfinder frame 1445
+------
+------
+Viewfinder frame 1446
+------
+------
+Viewfinder frame 1447
+------
+------
+Viewfinder frame 1448
+------
+------
+Viewfinder frame 1449
+------
+------
+Viewfinder frame 1450
+------
+------
+Viewfinder frame 1451
+------
+------
+Viewfinder frame 1452
+------
+------
+Viewfinder frame 1453
+------
+------
+Viewfinder frame 1454
+------
+------
+Viewfinder frame 1455
+------
+------
+Viewfinder frame 1456
+------
+------
+Viewfinder frame 1457
+------
+------
+Viewfinder frame 1458
+------
+------
+Viewfinder frame 1459
+------
+------
+Viewfinder frame 1460
+------
+------
+Viewfinder frame 1461
+------
+------
+Viewfinder frame 1462
+------
+------
+Viewfinder frame 1463
+------
+------
+Viewfinder frame 1464
+------
+------
+Viewfinder frame 1465
+------
+------
+Viewfinder frame 1466
+------
+------
+Viewfinder frame 1467
+------
+------
+Viewfinder frame 1468
+------
+------
+Viewfinder frame 1469
+------
+------
+Viewfinder frame 1470
+------
+------
+Viewfinder frame 1471
+------
+------
+Viewfinder frame 1472
+------
+------
+Viewfinder frame 1473
+------
+------
+Viewfinder frame 1474
+------
+------
+Viewfinder frame 1475
+------
+------
+Viewfinder frame 1476
+------
+------
+Viewfinder frame 1477
+------
+------
+Viewfinder frame 1478
+------
+------
+Viewfinder frame 1479
+------
+------
+Viewfinder frame 1480
+------
+------
+Viewfinder frame 1481
+------
+------
+Viewfinder frame 1482
+------
+------
+Viewfinder frame 1483
+------
+------
+Viewfinder frame 1484
+------
+------
+Viewfinder frame 1485
+------
+------
+Viewfinder frame 1486
+------
+------
+Viewfinder frame 1487
+------
+------
+Viewfinder frame 1488
+------
+------
+Viewfinder frame 1489
+------
+------
+Viewfinder frame 1490
+------
+------
+Viewfinder frame 1491
+------
+------
+Viewfinder frame 1492
+------
+------
+Viewfinder frame 1493
+------
+------
+Viewfinder frame 1494
+------
+------
+Viewfinder frame 1495
+------
+------
+Viewfinder frame 1496
+------
+------
+Viewfinder frame 1497
+------
+------
+Viewfinder frame 1498
+------
+------
+Viewfinder frame 1499
+------
+------
+Viewfinder frame 1500
+------
+------
+Viewfinder frame 1501
+------
+------
+Viewfinder frame 1502
+------
+------
+Viewfinder frame 1503
+------
+------
+Viewfinder frame 1504
+------
+------
+Viewfinder frame 1505
+------
+------
+Viewfinder frame 1506
+------
+------
+Viewfinder frame 1507
+------
+------
+Viewfinder frame 1508
+------
+------
+Viewfinder frame 1509
+------
+------
+Viewfinder frame 1510
+------
+------
+Viewfinder frame 1511
+------
+------
+Viewfinder frame 1512
+------
+------
+Viewfinder frame 1513
+------
+------
+Viewfinder frame 1514
+------
+------
+Viewfinder frame 1515
+------
+------
+Viewfinder frame 1516
+------
+------
+Viewfinder frame 1517
+------
+------
+Viewfinder frame 1518
+------
+------
+Viewfinder frame 1519
+------
+------
+Viewfinder frame 1520
+------
+------
+Viewfinder frame 1521
+------
+------
+Viewfinder frame 1522
+------
+------
+Viewfinder frame 1523
+------
+------
+Viewfinder frame 1524
+------
+------
+Viewfinder frame 1525
+------
+------
+Viewfinder frame 1526
+------
+------
+Viewfinder frame 1527
+------
+------
+Viewfinder frame 1528
+------
+------
+Viewfinder frame 1529
+------
+------
+Viewfinder frame 1530
+------
+------
+Viewfinder frame 1531
+------
+------
+Viewfinder frame 1532
+------
+------
+Viewfinder frame 1533
+------
+------
+Viewfinder frame 1534
+------
+------
+Viewfinder frame 1535
+------
+------
+Viewfinder frame 1536
+------
+------
+Viewfinder frame 1537
+------
+------
+Viewfinder frame 1538
+------
+------
+Viewfinder frame 1539
+------
+------
+Viewfinder frame 1540
+------
+------
+Viewfinder frame 1541
+------
+------
+Viewfinder frame 1542
+------
+------
+Viewfinder frame 1543
+------
+------
+Viewfinder frame 1544
+------
+------
+Viewfinder frame 1545
+------
+------
+Viewfinder frame 1546
+------
+------
+Viewfinder frame 1547
+------
+------
+Viewfinder frame 1548
+------
+------
+Viewfinder frame 1549
+------
+------
+Viewfinder frame 1550
+------
+------
+Viewfinder frame 1551
+------
+------
+Viewfinder frame 1552
+------
+------
+Viewfinder frame 1553
+------
+------
+Viewfinder frame 1554
+------
+------
+Viewfinder frame 1555
+------
+------
+Viewfinder frame 1556
+------
+------
+Viewfinder frame 1557
+------
+------
+Viewfinder frame 1558
+------
+------
+Viewfinder frame 1559
+------
+------
+Viewfinder frame 1560
+------
+------
+Viewfinder frame 1561
+------
+------
+Viewfinder frame 1562
+------
+------
+Viewfinder frame 1563
+------
+------
+Viewfinder frame 1564
+------
+------
+Viewfinder frame 1565
+------
+------
+Viewfinder frame 1566
+------
+------
+Viewfinder frame 1567
+------
+------
+Viewfinder frame 1568
+------
+------
+Viewfinder frame 1569
+------
+------
+Viewfinder frame 1570
+------
+------
+Viewfinder frame 1571
+------
+------
+Viewfinder frame 1572
+------
+------
+Viewfinder frame 1573
+------
+------
+Viewfinder frame 1574
+------
+------
+Viewfinder frame 1575
+------
+------
+Viewfinder frame 1576
+------
+------
+Viewfinder frame 1577
+------
+------
+Viewfinder frame 1578
+------
+------
+Viewfinder frame 1579
+------
+------
+Viewfinder frame 1580
+------
+------
+Viewfinder frame 1581
+------
+------
+Viewfinder frame 1582
+------
+------
+Viewfinder frame 1583
+------
+------
+Viewfinder frame 1584
+------
+------
+Viewfinder frame 1585
+------
+------
+Viewfinder frame 1586
+------
+------
+Viewfinder frame 1587
+------
+------
+Viewfinder frame 1588
+------
+------
+Viewfinder frame 1589
+------
+------
+Viewfinder frame 1590
+------
+------
+Viewfinder frame 1591
+------
+------
+Viewfinder frame 1592
+------
+------
+Viewfinder frame 1593
+------
+------
+Viewfinder frame 1594
+------
+------
+Viewfinder frame 1595
+------
+------
+Viewfinder frame 1596
+------
+------
+Viewfinder frame 1597
+------
+------
+Viewfinder frame 1598
+------
+------
+Viewfinder frame 1599
+------
+------
+Viewfinder frame 1600
+------
+------
+Viewfinder frame 1601
+------
+------
+Viewfinder frame 1602
+------
+------
+Viewfinder frame 1603
+------
+------
+Viewfinder frame 1604
+------
+------
+Viewfinder frame 1605
+------
+------
+Viewfinder frame 1606
+------
+------
+Viewfinder frame 1607
+------
+------
+Viewfinder frame 1608
+------
+------
+Viewfinder frame 1609
+------
+------
+Viewfinder frame 1610
+------
+------
+Viewfinder frame 1611
+------
+------
+Viewfinder frame 1612
+------
+------
+Viewfinder frame 1613
+------
+------
+Viewfinder frame 1614
+------
+------
+Viewfinder frame 1615
+------
+------
+Viewfinder frame 1616
+------
+------
+Viewfinder frame 1617
+------
+------
+Viewfinder frame 1618
+------
+------
+Viewfinder frame 1619
+------
+------
+Viewfinder frame 1620
+------
+------
+Viewfinder frame 1621
+------
+------
+Viewfinder frame 1622
+------
+------
+Viewfinder frame 1623
+------
+------
+Viewfinder frame 1624
+------
+------
+Viewfinder frame 1625
+------
+------
+Viewfinder frame 1626
+------
+------
+Viewfinder frame 1627
+------
+------
+Viewfinder frame 1628
+------
+------
+Viewfinder frame 1629
+------
+------
+Viewfinder frame 1630
+------
+------
+Viewfinder frame 1631
+------
+------
+Viewfinder frame 1632
+------
+------
+Viewfinder frame 1633
+------
+------
+Viewfinder frame 1634
+------
+------
+Viewfinder frame 1635
+------
+------
+Viewfinder frame 1636
+------
+------
+Viewfinder frame 1637
+------
+------
+Viewfinder frame 1638
+------
+------
+Viewfinder frame 1639
+------
+------
+Viewfinder frame 1640
+------
+------
+Viewfinder frame 1641
+------
+------
+Viewfinder frame 1642
+------
+------
+Viewfinder frame 1643
+------
+------
+Viewfinder frame 1644
+------
+------
+Viewfinder frame 1645
+------
+------
+Viewfinder frame 1646
+------
+------
+Viewfinder frame 1647
+------
+------
+Viewfinder frame 1648
+------
+------
+Viewfinder frame 1649
+------
+------
+Viewfinder frame 1650
+------
+------
+Viewfinder frame 1651
+------
+------
+Viewfinder frame 1652
+------
+------
+Viewfinder frame 1653
+------
+------
+Viewfinder frame 1654
+------
+------
+Viewfinder frame 1655
+------
+------
+Viewfinder frame 1656
+------
+------
+Viewfinder frame 1657
+------
+------
+Viewfinder frame 1658
+------
+------
+Viewfinder frame 1659
+------
+------
+Viewfinder frame 1660
+------
+------
+Viewfinder frame 1661
+------
+------
+Viewfinder frame 1662
+------
+------
+Viewfinder frame 1663
+------
+------
+Viewfinder frame 1664
+------
+------
+Viewfinder frame 1665
+------
+------
+Viewfinder frame 1666
+------
+------
+Viewfinder frame 1667
+------
+------
+Viewfinder frame 1668
+------
+------
+Viewfinder frame 1669
+------
+------
+Viewfinder frame 1670
+------
+------
+Viewfinder frame 1671
+------
+------
+Viewfinder frame 1672
+------
+------
+Viewfinder frame 1673
+------
+------
+Viewfinder frame 1674
+------
+------
+Viewfinder frame 1675
+------
+------
+Viewfinder frame 1676
+------
+------
+Viewfinder frame 1677
+------
+------
+Viewfinder frame 1678
+------
+------
+Viewfinder frame 1679
+------
+------
+Viewfinder frame 1680
+------
+------
+Viewfinder frame 1681
+------
+------
+Viewfinder frame 1682
+------
+------
+Viewfinder frame 1683
+------
+------
+Viewfinder frame 1684
+------
+------
+Viewfinder frame 1685
+------
+------
+Viewfinder frame 1686
+------
+------
+Viewfinder frame 1687
+------
+------
+Viewfinder frame 1688
+------
+------
+Viewfinder frame 1689
+------
+------
+Viewfinder frame 1690
+------
+------
+Viewfinder frame 1691
+------
+------
+Viewfinder frame 1692
+------
+------
+Viewfinder frame 1693
+------
+------
+Viewfinder frame 1694
+------
+------
+Viewfinder frame 1695
+------
+------
+Viewfinder frame 1696
+------
+------
+Viewfinder frame 1697
+------
+------
+Viewfinder frame 1698
+------
+------
+Viewfinder frame 1699
+------
+------
+Viewfinder frame 1700
+------
+------
+Viewfinder frame 1701
+------
+------
+Viewfinder frame 1702
+------
+------
+Viewfinder frame 1703
+------
+------
+Viewfinder frame 1704
+------
+------
+Viewfinder frame 1705
+------
+------
+Viewfinder frame 1706
+------
+------
+Viewfinder frame 1707
+------
+------
+Viewfinder frame 1708
+------
+------
+Viewfinder frame 1709
+------
+------
+Viewfinder frame 1710
+------
+------
+Viewfinder frame 1711
+------
+------
+Viewfinder frame 1712
+------
+------
+Viewfinder frame 1713
+------
+------
+Viewfinder frame 1714
+------
+------
+Viewfinder frame 1715
+------
+------
+Viewfinder frame 1716
+------
+------
+Viewfinder frame 1717
+------
+------
+Viewfinder frame 1718
+Closing RPiCam application(frames displayed 1718, dropped 0)
+Camera stopped!
+Tearing down requests, buffers and configuration
+Camera closed
